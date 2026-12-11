@@ -2,6 +2,15 @@
 
 A minimal, art-first theme for the Steam Deck, for [CSS Loader](https://github.com/DeckThemes/SDH-CssLoader). Frosted, floating pills and cards over your games' art, white for focus, and Manrope type.
 
+> **This is a fork** of [andrefgneves/float](https://github.com/andrefgneves/float), the original Float theme by André Neves. All credit for the theme goes there.
+>
+> **Goal of this fork:** add opacity sliders, so you can choose how see-through Float's menus are. So far it adds two options to CSS Loader:
+>
+> - **Menu opacity** (50–100%, default 95%): the Steam menu, Quick Access, pop-up menus and dropdowns, which also blur what's behind them.
+> - **In-game menu opacity** (50–100%, default 95%): the same menus over a running game, plus the status pill and hint bar there. Over a game, menus show through more than the number says, so 100% keeps them solid.
+>
+> Still in progress: on Steam stable, the panel beside the Steam menu while a game runs (controller settings, exit game) doesn't follow the slider yet, and the status pill can still overlap the top of Quick Access. To try this fork, install it from this repository's files the same way as a release zip below (in a folder called `Float`).
+
 ![Home screen, Shelf layout](screenshots/home-shelf.jpg)
 
 | | |
@@ -33,6 +42,8 @@ Float's options are in CSS Loader:
 - **Home layout:** Banner or Shelf
 - **Cover size:** Small, Medium or Large
 - **Shelf blur:** how much the Shelf layout blurs the game's art behind the row
+- **Menu opacity** (this fork): how solid the menus are, from 50% to 100%
+- **In-game menu opacity** (this fork): how solid the menus are over a running game, from 50% to 100%
 - **Home tabs:** turn off to hide What's New, Friends and Recommended
 - **Game page:** turn off to keep Steam's own game page, for example when a plugin changes it
 - **Keyboard:** turn off to keep Steam's own on-screen keyboard
