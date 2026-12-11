@@ -1,0 +1,4 @@
+/* Float, "Menu opacity" option: 60%. How solid the menus are (main menu, Quick Access, pop-up menus, dropdowns). */
+:root {
+  --float-menu-opacity: 0.6;
+}

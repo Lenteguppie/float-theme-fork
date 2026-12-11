@@ -16,7 +16,8 @@ body,
   padding: 8px;
   box-sizing: border-box;
   border-radius: var(--float-radius-card);
-  background: var(--float-glass-card) !important;
+  background: rgba(24, 24, 28, var(--float-menu-opacity, 0.95)) !important;
+  backdrop-filter: blur(var(--float-blur));
   box-shadow: inset 0 0 0 1px var(--float-stroke);
   overflow: hidden;
 }
@@ -143,7 +144,8 @@ body,
 ._xfZ18oWU_NavigationColumn, .RdBSsYl-aoM-,
 ._xfZ18oWU_AppColumn, .phRmOfd9fks- {
   border-radius: var(--float-radius-card);
-  background: var(--float-glass-card) !important;
+  background: rgba(24, 24, 28, var(--float-menu-opacity, 0.95)) !important;
+  backdrop-filter: blur(var(--float-blur));
   box-shadow: inset 0 0 0 1px var(--float-stroke);
   overflow: hidden;
 }
@@ -238,7 +240,7 @@ img._xfZ18oWU_CurrentGameLogo, img._4PE5OS2tbGk- {
 .mainmenu_Menu:has(> .mainmenu_RunnningAppSeparator), .cTzdmBsj0u8-:has(> .d0o5myY7dEI-),
 ._xfZ18oWU_NavigationColumn, .RdBSsYl-aoM-,
 ._xfZ18oWU_AppColumn, .phRmOfd9fks- {
-  background: rgba(20, 20, 24, 0.94) !important;
+  background: rgba(20, 20, 24, var(--float-menu-opacity, 0.95)) !important;
 }
 
 /* Moving into the game panels collapses Steam's menu to its icons: the card narrows to an icon strip with it.

@@ -2,7 +2,7 @@
   "name": "Float",
   "display_name": "Float",
   "author": "andrefgneves",
-  "description": "A minimal, art-first theme: frosted, floating pills and cards over your games' art, white for focus, and Manrope type. Works on Steam's beta too. Options: Home layout (Banner or Shelf), Cover size, Shelf blur, Home tabs (turn off to hide What's New, Friends and Recommended), Keyboard (turn off to keep Steam's own on-screen keyboard), Round avatar (turn off for a square one), and Hide avatar frame (turn off to show your Steam profile's avatar frame).\n\nNewer versions reach GitHub first: https://github.com/andrefgneves/float\n\nOptional, down to taste: if you use the SteamGridDB plugin, turning on \"Matching Recents Capsule\" in its settings shows your most recently played game as a portrait cover like the rest of the home row, instead of Steam's wide one. Float looks fine either way.\n\nCredits: controller button glyphs and the Steam Deck and Steam Controller drawings are Steam's own (© Valve), recoloured. Manrope © The Manrope Project Authors, under the SIL Open Font License (included).",
+  "description": "A minimal, art-first theme: frosted, floating pills and cards over your games' art, white for focus, and Manrope type. Works on Steam's beta too. Options: Home layout (Banner or Shelf), Cover size, Shelf blur, Menu opacity, Home tabs (turn off to hide What's New, Friends and Recommended), Keyboard (turn off to keep Steam's own on-screen keyboard), Round avatar (turn off for a square one), and Hide avatar frame (turn off to show your Steam profile's avatar frame).\n\nNewer versions reach GitHub first: https://github.com/andrefgneves/float\n\nOptional, down to taste: if you use the SteamGridDB plugin, turning on \"Matching Recents Capsule\" in its settings shows your most recently played game as a portrait cover like the rest of the home row, instead of Steam's wide one. Float looks fine either way.\n\nCredits: controller button glyphs and the Steam Deck and Steam Controller drawings are Steam's own (© Valve), recoloured. Manrope © The Manrope Project Authors, under the SIL Open Font License (included).",
   "target": "System-Wide",
   "version": "v1.2.0",
   "manifest_version": 9,
@@ -92,6 +92,55 @@
           ]
         },
         "Strong": {}
+      }
+    },
+    "Menu opacity": {
+      "type": "slider",
+      "default": "95%",
+      "values": {
+        "50%": {
+          "menu-opacity/50.css": [
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "60%": {
+          "menu-opacity/60.css": [
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "70%": {
+          "menu-opacity/70.css": [
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "80%": {
+          "menu-opacity/80.css": [
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "90%": {
+          "menu-opacity/90.css": [
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "95%": {},
+        "100%": {
+          "menu-opacity/100.css": [
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        }
       }
     },
     "Keyboard": {
