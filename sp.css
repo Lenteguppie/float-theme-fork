@@ -1,0 +1,1408 @@
+/* Float: main gamepad UI (Big Picture page). */
+
+/* ---------- Base ---------- */
+
+/* The pages that paint their own background are matched by what they hold: the library and search wrap a tabbed page
+   (so does the usual plugin page, which repeats Steam's navy inline; one with its own art keeps it), settings-like pages
+   wrap a dialog. */
+#GamepadUI_Full_Root,
+.topleveltransitionswitch_AbsoluteDiv > :not([id]):not([style]):has(> .gamepadtabbedpage_GamepadTabbedPage), .Bt6tF26yIFw- > :not([id]):not([style]):has(> .zlF-Nsad4p4-),
+.topleveltransitionswitch_AbsoluteDiv > [style*="margin-top: 40px"]:not([style*="url("]):has(> .gamepadtabbedpage_GamepadTabbedPage), .Bt6tF26yIFw- > [style*="margin-top: 40px"]:not([style*="url("]):has(> .zlF-Nsad4p4-),
+.gamepadpage_GamepadPage:has(> .gamepadpage_GamepadPageDialogContent), .zzZHPq5ySQ8-:has(> .BEEIVZcBKgg-) {
+  background: var(--float-base) !important;
+}
+
+/* While a game is running Steam makes the root see-through, so the game shows behind the Steam menu. */
+#GamepadUI_Full_Root.gamepadui_TransparentBackground, #GamepadUI_Full_Root._2kIBJCadB2g- {
+  background: transparent !important;
+}
+
+/* ---------- Volume pop-up: a frosted pill at the top centre, the same height as the status pill. It slides
+   down from above the screen when the volume changes. ---------- */
+
+.audio_VolumePopin, .WcupY86KdX0- {
+  top: 9.1667px !important;
+  left: calc(50% - 110px) !important;
+  width: 220px !important;
+  height: 30px;
+  padding: 0 !important;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border-radius: 999px !important;
+  background: var(--float-glass-pill) !important;
+  backdrop-filter: blur(var(--float-blur));
+  box-shadow: inset 0 0 0 1px var(--float-stroke) !important;
+}
+
+.audio_VolumePopinHidden, ._33cZ0OekOM8- {
+  box-shadow: none !important;
+}
+
+.audio_VolumeSliderPosition, .aQtP3qzAJx0- {
+  /* One device pixel down, onto the same line as the status pill's (optically lowered) contents. */
+  position: relative;
+  top: 0.8333px;
+  padding: 0 13px 0 12px !important;
+}
+
+.audio_VolumePopin .gamepaddialog_Field, .WcupY86KdX0- .kwxrGJQL5-4- {
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.audio_VolumePopin .gamepaddialog_Field::before, .WcupY86KdX0- .kwxrGJQL5-4-::before,
+.audio_VolumePopin .gamepaddialog_Field::after, .WcupY86KdX0- .kwxrGJQL5-4-::after {
+  display: none !important;
+}
+
+.audio_VolumePopin .gamepaddialog_FieldIcon, .WcupY86KdX0- .-mv7APUvgY0- {
+  width: 15px;
+  min-width: 0;
+  margin: 0;
+  padding-inline-end: 10px !important;
+  color: var(--float-fg);
+}
+
+.audio_VolumePopin .gamepaddialog_FieldIcon svg, .WcupY86KdX0- .-mv7APUvgY0- svg {
+  width: 15px;
+  height: 15px;
+  color: var(--float-fg);
+  fill: currentColor;
+}
+
+.audio_VolumePopin .gamepadslider_SliderTrack, .WcupY86KdX0- .bhfWNpXbH4Q- {
+  height: 4px !important;
+  border-radius: 2px;
+}
+
+/* When the sound goes somewhere other than the Deck's own audio (a dock's HDMI, Bluetooth, USB), Steam adds the device's
+   name under the slider. The pill stays the same without it. It also has no room for it: Steam hides the pop-up by
+   moving it up by 1.5 times its own height, so a name spilling out of the pill would stay on screen. */
+.audio_VolumePopin .audio_VolumeSliderLabel, .WcupY86KdX0- .iklg2eh3B-4- {
+  display: none;
+}
+
+/* ---------- Dither: a very fine noise over the whole page ---------- */
+
+/* Blurred art, glows and fades are smooth across hundreds of pixels but only have 8 bits per channel, and the browser
+   doesn't dither them, so they show as flat bands, tinted where the channels step at different places. A static layer of
+   colour noise, too faint to see on its own, breaks the bands up. It's one small tile, drawn once and repeated. Not while
+   a game runs, when the page is see-through and the layer would sit over the game. It stays under Steam's top layer
+   (7000), so what's up there, such as the screensaver's black, is untouched. */
+.gamepadui_BasicHome:not(.gamepadui_TransparentBackground)::after, .Atj4xeM5i3U-:not(._2kIBJCadB2g-)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 6999;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 0 3 0 0 -1 0 0 3 0 -1 0 0 0 0 0.012'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 256px 256px repeat;
+}
+
+/* ---------- Focus: white outline on art, white fill on controls, no Steam animations ---------- */
+
+.focusring_FocusRing, .bXqaBMkoZYQ- {
+  outline-color: var(--float-focus) !important;
+  animation: none !important;
+}
+
+/* ---------- Home ---------- */
+
+.gamepadhomerecentgames_RecentGamesBackgroundContainer, .Ii-H-52Dzjw-,
+.gamepadhomerecentgames_RecentGamesBackgroundContainer > div, .Ii-H-52Dzjw- > div,
+.gamepadhomerecentgames_RecentGamesBackgroundContainer .libraryassetimage_Container:not(.gamepadhomerecentgames_RecentGamesBackgroundImagePreload), .Ii-H-52Dzjw- .pkvzFzigwfA-:not(.MPzbSlU5BHs-) {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.gamepadhomerecentgames_RecentGamesBackgroundImage, ._--wf8MurgEk- {
+  filter: none !important;
+}
+
+/* Hero art is a ~3:1 banner. Covering the whole 16:10 screen (and Steam's slow zoom anchored at the bottom left)
+   showed only about half of it, off-centre. Give it the top two thirds instead, centred, fading into the base
+   behind the covers: ~78% of its width stays visible. */
+.gamepadhomerecentgames_RecentGamesBackgroundContainer .libraryassetimage_Container:not(.gamepadhomerecentgames_RecentGamesBackgroundImagePreload), .Ii-H-52Dzjw- .pkvzFzigwfA-:not(.MPzbSlU5BHs-) {
+  height: 66% !important;
+  animation: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 38%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.14) 90%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 38%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.14) 90%, transparent 100%) !important;
+}
+
+.gamepadhomerecentgames_RecentGamesBackgroundImage, ._--wf8MurgEk- {
+  object-position: center center;
+}
+
+.gamepadhomerecentgames_RecentGamesBackgroundContainer::after, .Ii-H-52Dzjw-::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 14, 16, 0) 32%,
+    rgba(14, 14, 16, 0.4) 66%
+  );
+  pointer-events: none;
+}
+
+.gamepadhomerecentgames_RecentGamesBackgroundFadeGradient {
+  display: none;
+}
+
+.gamepadhomerecentgames_RecentGamesHeader, .ErgydTLYErw- {
+  display: none;
+}
+
+/* The home tabs (What's New, Friends, Recommended) start lower, out of sight until focus moves down to them; otherwise
+   the top of their pill would show behind the button hints. Steam's Big Art Mode pulls them up into the screen with
+   its own negative margin, which this overrides. */
+.gamepadhome_TabbedContent, .tnXUD5b4-eI- {
+  margin-top: 56px !important;
+}
+
+/* Carousel sits low on the screen, above the hint pill, scaled down to lighter covers. The scale lives on the row's
+   (non-scrolling) parent, which makes that parent the reference for the fixed-position title below; on the row
+   itself the title would scroll away with the covers. */
+:root {
+  --float-carousel-scale: calc(0.87 * var(--float-cover-size, 1));
+  /* Steam sizes the row's covers by the screen's size in CSS px, which the interface scale changes: 110px wide when
+     the screen is at most 853px wide or 500px tall, 172px when it's at least 1280px wide, otherwise 134px. Covers
+     are 1.5 times as tall as they're wide, and the row is 110px taller than a cover (title space and padding). */
+  --float-cover-w: 134px;
+  --float-cover-h: calc(var(--float-cover-w) * 1.5);
+  --float-row-h: calc(var(--float-cover-w) * 1.5 + 110px);
+}
+
+@media (max-width: 853px), (max-height: 500px) {
+  :root {
+    --float-cover-w: 110px;
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 500.5px) {
+  :root {
+    --float-cover-w: 172px;
+  }
+}
+
+.gamepadhomerecentgames_RecentGamesInnerContainer, ._4Lb5ZR7PF1g- {
+  height: calc(100vh - 56px);
+}
+
+.gamepadhomerecentgames_RecentGamesInnerContainer .Panel:has(> .basicgamecarousel_BasicGameCarousel), ._4Lb5ZR7PF1g- .Panel:has(> .eOVDqb2TKgI-) {
+  position: absolute !important;
+  left: 11px;
+  bottom: 0;
+  /* 24px narrower than the screen: the row takes its scroll limit from this width, and Steam's focus scrolling
+     goes up to 18px past the limit it would otherwise get, then snaps back when the row clamps it. The row's own
+     box (below) adds the 24px back. */
+  width: calc((100% - 11px) / var(--float-carousel-scale) - 24px);
+  height: calc(100% / var(--float-carousel-scale));
+  transform: scale(var(--float-carousel-scale));
+  transform-origin: 0 100%;
+}
+
+/* The row clips whatever overflows it (it scrolls sideways), which would cut the focused cover's glow into a
+   rectangle. Grow its box past the screen's left edge and below the covers, padding the covers back into place. */
+.gamepadhomerecentgames_RecentGamesInnerContainer .basicgamecarousel_BasicGameCarousel, ._4Lb5ZR7PF1g- .eOVDqb2TKgI- {
+  position: absolute !important;
+  top: calc(100% - 34px / var(--float-carousel-scale) - var(--float-row-h) - 3.5px) !important;
+  bottom: auto !important;
+  left: -48px !important;
+  width: calc(100% + 48px + 24px) !important;
+  height: calc(var(--float-row-h) + 64px) !important;
+  padding-top: 80px;
+  padding-left: calc(2.8vw + 48px);
+  will-change: auto !important;
+}
+
+/* The focused game's title: pinned at the left just above the row instead of following the focused cover.
+   Anchored by its bottom (11px above the covers) so a longer title grows upwards. */
+.basicgamecarousel_CarouselGameLabelWrapper, .bxuznikjijI- {
+  position: fixed;
+  top: auto !important;
+  bottom: calc(34px / var(--float-carousel-scale) + var(--float-row-h) - 65.1px) !important;
+  left: 25px !important;
+  width: 80vw !important;
+  padding-top: 0;
+}
+
+/* Steam also shows a game's title when it marks the game as hovered, as it can the row's first game whatever has
+   focus. Pinned here, every title shares one spot, so while a game has focus only its title shows. */
+.basicgamecarousel_BasicGameCarousel:has(.gpfocus) :not(.gpfocuswithin) > .basicgamecarousel_CarouselGameLabelWrapper, .eOVDqb2TKgI-:has(.gpfocus) :not(.gpfocuswithin) > .bxuznikjijI- {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* The line after the row's first game. Steam's fixed height runs past the bottom of Float's covers, so it's as tall as
+   they are, and centred on them. */
+.basicgamecarousel_FeaturedSeparator, .raCwrRi6010- {
+  height: var(--float-cover-h);
+}
+
+/* The glow's box is the cover's slot, which also holds room for a label below the cover, so it would sit lower than the
+   cover; size it to the cover's own box instead (its direct parent, made the positioning reference), for a halo. */
+.basicgamecarousel_BasicGameCarouselItemMediaContainer > div:has(> .basicgamecarousel_CarouselCapsuleBackgroundGlow), .UkS643S252c- > div:has(> .TO12nBtGBG0-) {
+  position: relative;
+}
+
+/* Focus on the home row: the other covers dim, and the focused one sits on a soft glow made from its own art
+   that slowly breathes. The dimming is quick: a slower fade makes every press feel late. */
+.basicgamecarousel_BasicGameCarousel .appportrait_LibraryItemBox, .eOVDqb2TKgI- ._8yMpZzQWXLQ-,
+.basicgamecarousel_TextBoxCarouselContents, .vBiGF8lDUsk- {
+  transition: filter 0.1s ease-out, opacity 0.1s ease-out, background-color 0.1s ease-out, color 0.1s ease-out !important;
+}
+
+.basicgamecarousel_BasicGameCarousel:has(.gpfocus) .appportrait_LibraryItemBox:not(.gpfocus), .eOVDqb2TKgI-:has(.gpfocus) ._8yMpZzQWXLQ-:not(.gpfocus) {
+  filter: brightness(0.5) saturate(0.8) !important;
+}
+
+.basicgamecarousel_BasicGameCarousel .basicgamecarousel_CarouselCapsuleBackgroundGlow, .eOVDqb2TKgI- .TO12nBtGBG0- {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: -1;
+  border-radius: 16px;
+  overflow: hidden;
+  /* The colour boost comes before the blur: after it, it would amplify the rounding in the blur's faint outer tail into
+     tinted bands. The blur stays short so the glow fades out soon, as each level of a slow fade shows as a wide strip. */
+  filter: saturate(2.2) brightness(2.4) blur(16px);
+  /* Against a background made from the same art, it would blend in; screen blending makes it read as light. */
+  mix-blend-mode: screen;
+  transform: scale(1.1);
+  opacity: 0;
+  transition: opacity 0.45s ease-out;
+  pointer-events: none;
+}
+
+.basicgamecarousel_BasicGameCarousel .basicgamecarousel_CarouselCapsuleBackgroundGlow img, .eOVDqb2TKgI- .TO12nBtGBG0- img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.basicgamecarousel_BasicGameCarousel .gpfocuswithin ~ .basicgamecarousel_CarouselCapsuleBackgroundGlow, .eOVDqb2TKgI- .gpfocuswithin ~ .TO12nBtGBG0- {
+  opacity: 0.9;
+  animation: float-glow-breathe 3s ease-in-out infinite alternate;
+}
+
+@keyframes float-glow-breathe {
+  from {
+    transform: scale(1.1);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+/* "View more in your Library" as a small deck of cards: the tile is the front card and its slot's two layers
+   are the cards behind it. Idle, the deck sits a little smaller than a cover with the back cards tucked in;
+   selected, it grows, fans open, and the front card turns white (which is the focus indicator, so Steam's
+   separate focus ring overlay is hidden on the home page). */
+.gamepadhome_ScrollArea > .focusring_FocusRingRoot .focusring_FocusRing, .DaA-L7ruhkI- > .focusring_FocusRingRoot .bXqaBMkoZYQ-,
+.gamepadhome_ScrollArea > div > .focusring_FocusRing, .DaA-L7ruhkI- > div > .bXqaBMkoZYQ- {
+  display: none !important;
+}
+
+.basicgamecarousel_BasicGameCarouselItem:has(> .basicgamecarousel_TextBoxCarouselContents), .fM-KufRuWbQ-:has(> .vBiGF8lDUsk-) {
+  position: relative;
+  /* Keeps the back cards layered just behind the front card, above the neighbouring cover. Without it they only
+     stay above that cover while the opacity below is animating, and drop behind it once it reaches 1. */
+  isolation: isolate;
+  opacity: 0.6;
+  transition: opacity 0.3s ease-out;
+}
+
+.basicgamecarousel_BasicGameCarouselItem:has(> .basicgamecarousel_TextBoxCarouselContents.gpfocus), .fM-KufRuWbQ-:has(> .vBiGF8lDUsk-.gpfocus) {
+  opacity: 1;
+}
+
+/* Back cards, the size of a cover. */
+.basicgamecarousel_BasicGameCarouselItem:has(> .basicgamecarousel_TextBoxCarouselContents)::before, .fM-KufRuWbQ-:has(> .vBiGF8lDUsk-)::before,
+.basicgamecarousel_BasicGameCarouselItem:has(> .basicgamecarousel_TextBoxCarouselContents)::after, .fM-KufRuWbQ-:has(> .vBiGF8lDUsk-)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--float-cover-w);
+  height: var(--float-cover-h);
+  box-sizing: border-box;
+  border-radius: var(--float-radius-capsule);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px var(--float-stroke);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s ease-out;
+}
+
+.basicgamecarousel_BasicGameCarouselItem:has(> .basicgamecarousel_TextBoxCarouselContents)::before, .fM-KufRuWbQ-:has(> .vBiGF8lDUsk-)::before {
+  transform: translate(0.5px, 1px) rotate(4deg) scale(0.886);
+}
+
+.basicgamecarousel_BasicGameCarouselItem:has(> .basicgamecarousel_TextBoxCarouselContents)::after, .fM-KufRuWbQ-:has(> .vBiGF8lDUsk-)::after {
+  transform: translate(1.5px, 1.5px) rotate(-4deg) scale(0.886);
+}
+
+.basicgamecarousel_BasicGameCarouselItem:has(> .basicgamecarousel_TextBoxCarouselContents.gpfocus)::before, .fM-KufRuWbQ-:has(> .vBiGF8lDUsk-.gpfocus)::before {
+  transform: translate(-1.5px, 1px) rotate(11deg) scale(0.971);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.basicgamecarousel_BasicGameCarouselItem:has(> .basicgamecarousel_TextBoxCarouselContents.gpfocus)::after, .fM-KufRuWbQ-:has(> .vBiGF8lDUsk-.gpfocus)::after {
+  transform: translate(6px, 2px) rotate(-11deg) scale(0.971);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Front card: an icon above Steam's own sentence, which comes translated and can run to a few lines. */
+.basicgamecarousel_BasicGameCarouselItem .basicgamecarousel_TextBoxCarouselContents, .fM-KufRuWbQ- .vBiGF8lDUsk- {
+  box-sizing: border-box;
+  padding: 0 14px !important;
+  border-radius: var(--float-radius-capsule) !important;
+  background: #2a2a30 !important;
+  box-shadow: inset 0 0 0 1px var(--float-stroke) !important;
+  color: var(--float-fg-soft) !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  transform: scale(0.886);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease-out, color 0.2s ease-out !important;
+  animation: none !important;
+}
+
+.basicgamecarousel_BasicGameCarouselItem .basicgamecarousel_TextBoxCarouselContents::before, .fM-KufRuWbQ- .vBiGF8lDUsk-::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  margin-bottom: 9px;
+  background: currentColor;
+  -webkit-mask: url("/themes_custom/Float/icons/layers.svg") center / contain no-repeat;
+}
+
+.basicgamecarousel_BasicGameCarouselItem .basicgamecarousel_TextBoxCarouselContents.gpfocus, .fM-KufRuWbQ- .vBiGF8lDUsk-.gpfocus {
+  background: var(--float-focus) !important;
+  box-shadow: var(--float-shadow-lift) !important;
+  color: var(--float-focus-fg) !important;
+  transform: scale(0.971);
+}
+
+/* Library ambient: the focused cover's art, blurred small and then scaled far past the screen edges,
+   so the grid floats over that game's colours. Blur runs before the scale, which keeps it cheap. */
+.appgrid_LibraryImageBackgroundGlow.appgrid_LibraryImageBackgroundGlow, .HPyb0UmuLIA-.HPyb0UmuLIA- {
+  filter: blur(9px) saturate(1.35) brightness(0.75) !important;
+  transform: scale(14) !important;
+  opacity: 0 !important;
+  transition: opacity 0.6s ease !important;
+}
+
+/* Steam's perspective (for its 3D focus lift) makes every cover a stacking context, so the glow would
+   paint over the covers before it. Flatten it and lift the focused cover with a plain scale instead. */
+.cssgrid_CSSGrid .appportrait_Draggable, .mZ-HBoqhfHg- .E6FHi-jyiIw- {
+  position: relative;
+  perspective: none;
+  will-change: auto;
+}
+
+.cssgrid_CSSGrid .appportrait_LibraryItemBox.gpfocus, .mZ-HBoqhfHg- ._8yMpZzQWXLQ-.gpfocus,
+.cssgrid_CSSGrid .appportrait_HoversEnabled .appportrait_LibraryItemBox:hover, .mZ-HBoqhfHg- .gk1GWMw9Zas- ._8yMpZzQWXLQ-:hover {
+  transform: scale(1.06) !important;
+}
+
+.appportrait_HoversEnabled.gpfocuswithin > .appgrid_LibraryImageBackgroundGlow.appgrid_LibraryImageBackgroundGlow, .gk1GWMw9Zas-.gpfocuswithin > .HPyb0UmuLIA-.HPyb0UmuLIA-,
+.appportrait_HoversEnabled:hover > .appgrid_LibraryImageBackgroundGlow.appgrid_LibraryImageBackgroundGlow, .gk1GWMw9Zas-:hover > .HPyb0UmuLIA-.HPyb0UmuLIA- {
+  opacity: 0.42 !important;
+}
+
+/* Focused game's title + playtime. Steam sizes and clips these boxes for an 18px title. */
+.basicgamecarousel_CarouselGameLabelWrapper, .bxuznikjijI-,
+.basicgamecarousel_CarouselGameLabel, .t6zEpkXPr10-,
+.basicgamecarousel_CarouselGameLabel .appportrait_PortraitMessage, .t6zEpkXPr10- .UezQQmp7WEg- {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.basicgamecarousel_CarouselGameLabel .appportrait_Message .marquee_Container, .t6zEpkXPr10- ._7binBMtXv2E- .NbIMWHffcxM- {
+  height: auto !important;
+  padding-bottom: 4px;
+}
+
+/* These sizes are inside the scaled row: dividing by the "Cover size" option keeps the text the same size at any cover size. */
+.basicgamecarousel_CarouselGameLabel .appportrait_SubMessage, .t6zEpkXPr10- .ZZkmNwpwp2o- {
+  line-height: calc(18px / var(--float-cover-size, 1)) !important;
+}
+
+.basicgamecarousel_CarouselGameLabel .appportrait_Message, .t6zEpkXPr10- ._7binBMtXv2E- {
+  font-size: calc(32px / var(--float-cover-size, 1)) !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.5px;
+  line-height: calc(38px / var(--float-cover-size, 1)) !important;
+  /* A tight shadow: the title's box clips its overflow (so long names can scroll), which would cut a soft, wide
+     shadow off in a visible rectangle. */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35) !important;
+}
+
+.basicgamecarousel_CarouselGameLabel .appportrait_SubMessage, .t6zEpkXPr10- .ZZkmNwpwp2o-,
+.basicgamecarousel_CarouselGameLabel .basicgamecarousel_SubMessage, .t6zEpkXPr10- .fm-HkOElLLc- {
+  margin-top: 3px;
+  font-size: calc(14px / var(--float-cover-size, 1)) !important;
+  font-weight: 550 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--float-fg-dim) !important;
+  mix-blend-mode: normal !important;
+}
+
+.basicgamecarousel_ActionIcon, .hC3E3-FxbDM- {
+  display: none;
+}
+
+/* ---------- Capsules (home + library) ---------- */
+
+/* The label under a library cover when the library isn't sorted by name (last played, size and so on): no box, just
+   the text, with a soft shadow to keep it readable over bright colours behind the page. */
+.appportrait_LibraryItemBoxSubscript, .etfNssUOoWY- {
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--float-fg-soft) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.appportrait_LibraryItemBox.gpfocus .appportrait_LibraryItemBoxSubscript, ._8yMpZzQWXLQ-.gpfocus .etfNssUOoWY- {
+  color: var(--float-fg) !important;
+}
+
+.appportrait_SteamDeckCompatIcon, .j4kcKP5ri18-,
+.gamecapsule_DeckCompat, .lE9kaWx3VJU- {
+  display: none !important;
+}
+
+.appportrait_LibraryItemBox, ._8yMpZzQWXLQ-,
+.appportrait_LibraryItemBox .appportrait_PortraitImage, ._8yMpZzQWXLQ- .u3hyiCLBqlw-,
+.appportrait_LibraryItemBox .libraryassetimage_Container, ._8yMpZzQWXLQ- .pkvzFzigwfA-,
+.appportrait_LibraryItemBox img.libraryassetimage_Image, ._8yMpZzQWXLQ- img.K8IaOsBnrKc- {
+  border-radius: var(--float-radius-capsule) !important;
+}
+
+.appportrait_LibraryItemBox, ._8yMpZzQWXLQ- {
+  overflow: hidden;
+  filter: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.BasicUI .appportrait_LibraryItemBox::after, .BasicUI ._8yMpZzQWXLQ-::after {
+  display: none !important;
+}
+
+.BasicUI .appportrait_LibraryItemBox.Focusable:focus, .BasicUI ._8yMpZzQWXLQ-.Focusable:focus,
+.appportrait_LibraryItemBox.gpfocus, ._8yMpZzQWXLQ-.gpfocus {
+  outline: 2px solid var(--float-focus) !important;
+  outline-offset: 0 !important;
+  box-shadow: var(--float-shadow-lift) !important;
+  animation: none !important;
+}
+
+/* ---------- Tabs (library, game page) ---------- */
+
+.gamepadtabbedpage_Tab, .ClGEWqq4TSI- {
+  padding: 6px 14px !important;
+  max-height: none !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--float-fg) !important;
+  animation: none !important;
+}
+
+/* Steam leaves room after the number; the tab's own padding is enough, and the same on both sides. */
+.gamepadtabbedpage_Tab .gamepadtabbedpage_TabCount, .ClGEWqq4TSI- ._9ePNrYr6PfY- {
+  margin-right: 0;
+  color: var(--float-fg-dim) !important;
+  font-weight: 600;
+}
+
+.gamepadtabbedpage_Tab.gamepadtabbedpage_Selected, .ClGEWqq4TSI-.PCyR5hQQwH4- {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+.gamepadtabbedpage_Tab.gamepadtabbedpage_Selected .gamepadtabbedpage_TabCount, .ClGEWqq4TSI-.PCyR5hQQwH4- ._9ePNrYr6PfY- {
+  color: rgba(17, 17, 20, 0.6) !important;
+}
+
+/* Focus on a tab that isn't the current one: that tab is the white one, and the current tab drops to the faint fill. */
+.gamepadtabbedpage_Tab.gpfocus, .ClGEWqq4TSI-.gpfocus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+.gamepadtabbedpage_Tab.gpfocus .gamepadtabbedpage_TabCount, .ClGEWqq4TSI-.gpfocus ._9ePNrYr6PfY- {
+  color: rgba(17, 17, 20, 0.6) !important;
+}
+
+.gamepadtabbedpage_TabRowTabs:has(.gamepadtabbedpage_Tab.gpfocus) .gamepadtabbedpage_Tab.gamepadtabbedpage_Selected:not(.gpfocus), .tBioPWX97m8-:has(.ClGEWqq4TSI-.gpfocus) .ClGEWqq4TSI-.PCyR5hQQwH4-:not(.gpfocus) {
+  background: var(--float-active) !important;
+  color: var(--float-fg) !important;
+}
+
+.gamepadtabbedpage_TabRowTabs:has(.gamepadtabbedpage_Tab.gpfocus) .gamepadtabbedpage_Tab.gamepadtabbedpage_Selected:not(.gpfocus) .gamepadtabbedpage_TabCount, .tBioPWX97m8-:has(.ClGEWqq4TSI-.gpfocus) .ClGEWqq4TSI-.PCyR5hQQwH4-:not(.gpfocus) ._9ePNrYr6PfY- {
+  color: var(--float-fg-dim) !important;
+}
+
+/* Library tab row: one centered glass pill with small L1 / R1 hints at its ends */
+/* The band behind the tab row: Steam gives it a heavy blur, a drop shadow and a hard bottom edge, even at the top
+   of the page. Float shows nothing there until the content scrolls under the row, then a soft fade with no edge. */
+.gamepadtabbedpage_TabHeaderRowWrapper::before, .k18sWxCDbgs-::before {
+  background: linear-gradient(to bottom, rgba(14, 14, 16, 0.7), rgba(14, 14, 16, 0)) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+.gamepadtabbedpage_TabHeaderRowWrapper.gamepadtabbedpage_ScrolledDown::before, .k18sWxCDbgs-.-lZeM6FxbKY-::before {
+  opacity: 1;
+}
+
+.gamepadtabbedpage_TabRow, .JeCIcIztz4Q- {
+  margin-top: 10px !important;
+}
+
+.gamepadtabbedpage_TabRow, .JeCIcIztz4Q- {
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  height: auto;
+  margin: 0 auto;
+  padding: 1px 4px;
+  justify-content: center;
+  align-items: center !important;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--float-glass-pill);
+  backdrop-filter: blur(var(--float-blur));
+  box-shadow: inset 0 0 0 1px var(--float-stroke);
+}
+
+.gamepadtabbedpage_TabRowTabs, .tBioPWX97m8- {
+  flex: 0 1 auto !important;
+  width: auto;
+}
+
+.gamepadtabbedpage_FixCenterAlignScroll, .-PAlFCKxOLc- {
+  height: auto;
+  padding: 3px 4px !important;
+}
+
+.gamepadtabbedpage_TabRowSpacer, .iHMaoRdNzsQ- {
+  display: none;
+}
+
+/* Steam keeps the hints' space while they're hidden. The pill is only as wide as its tabs then, and makes room as the
+   hints fade in; it's centred, so the tabs stay where they are. */
+.gamepadtabbedpage_TabRow:not(.gamepadtabbedpage_BleedGlyphs) > .gamepadtabbedpage_Glyphs, .JeCIcIztz4Q-:not(.SApIqtBY0xI-) > .aeX2o5a--Zk- {
+  flex: none;
+  width: auto;
+  max-width: 120px;
+  overflow: hidden;
+  transition: opacity 0.3s ease, max-width 0.2s ease-out, padding 0.2s ease-out, margin 0.2s ease-out;
+}
+
+.gamepadtabbedpage_TabRow:not(.gamepadtabbedpage_BleedGlyphs) > .gamepadtabbedpage_Glyphs:not(.gamepadtabbedpage_Show), .JeCIcIztz4Q-:not(.SApIqtBY0xI-) > .aeX2o5a--Zk-:not(.nyBPGLsicQg-) {
+  max-width: 0;
+  margin-inline: -1px;
+  padding-inline: 0;
+}
+
+/* Where its shoulder-button hints should hang outside the content (the action sets on the controller layout screen),
+   Steam widens the row past its column on both sides and hides the hints until the row has focus. The pill is
+   centred in the column, and the hints appear outside its ends, so nothing moves when they do. */
+.gamepadtabbedpage_TabRow.gamepadtabbedpage_BleedGlyphs, .JeCIcIztz4Q-.SApIqtBY0xI- {
+  position: relative;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.gamepadtabbedpage_TabRow.gamepadtabbedpage_BleedGlyphs > .gamepadtabbedpage_Glyphs, .JeCIcIztz4Q-.SApIqtBY0xI- > .aeX2o5a--Zk- {
+  position: absolute;
+  inset-block: 0;
+  right: 100%;
+  width: auto;
+}
+
+.gamepadtabbedpage_TabRow.gamepadtabbedpage_BleedGlyphs > .gamepadtabbedpage_Glyphs:last-child, .JeCIcIztz4Q-.SApIqtBY0xI- > .aeX2o5a--Zk-:last-child {
+  right: auto;
+  left: 100%;
+}
+
+/* Steam fades the tab row's edges, which clips the first and last pills. */
+.gamepadtabbedpage_TabsRowScroll, ._43vG9Tj0HyY- {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.gamepadtabbedpage_Glyphs, .aeX2o5a--Zk- {
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.gamepadtabbedpage_Glyphs img, .aeX2o5a--Zk- img {
+  width: 22px;
+  height: 22px;
+  opacity: 0.75;
+}
+
+/* Let the last grid row scroll clear of the hint pill */
+.cssgrid_Container, .tvTQjzHvd7Y- {
+  padding-bottom: 56px !important;
+}
+
+/* ---------- Settings ---------- */
+
+/* Settings (and game properties, the same screen) replace the page entirely, so there's no art behind them to float
+   over; so do the controller layout screens (the summary, the overview with the deck drawing, and the settings pages)
+   and the SteamGridDB plugin's artwork page, all painted Steam's navy or black.
+   Instead, a barely-there grey smoke: two layers of large, soft fractal noise (mapped to white, with the low
+   end cut off so the clouds have gaps), each drifting and slowly growing or shrinking on its own cycle, so as they
+   pass over each other the clouds seem to change shape. The noise is generated once, as a seamless tile, and the
+   layers are only moved, which costs the GPU next to nothing. Light this faint spans only a few brightness levels;
+   a fine static grain on the dialog breaks up any banding. Steam's own backgrounds (navy for the dialog, grey for
+   its content area) are replaced. */
+.gamepadpagedsettings_PagedSettingsDialog, .XmRaTX9nRio-,
+.controllerconfiguratormapping_PagedSettingsDialog, .nLLXnhj6lvY-,
+.controllerconfiguratorsummary_FlexColumn, .UzTtefQAL4M-,
+.gamepadpage_GamepadPage:has(> .controllerconfigurator_ControllerConfiguratorMain), .zzZHPq5ySQ8-:has(> .Q64pj49RJlQ-),
+#sgdb-wrap {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") !important;
+}
+
+/* SteamGridDB's page starts below the header strip (a top margin); it becomes padding instead, so the page's box,
+   with the smoke and grain on it, covers the strip too, while its content stays where it was. */
+#sgdb-wrap {
+  box-sizing: border-box;
+  height: 100% !important;
+  margin-top: 0 !important;
+  padding-top: var(--basicui-header-height, 40px);
+}
+
+/* The controller layout screen stops between the header and the footer (the page's padding), over solid bars; that
+   spacing moves inside its scroll area instead, so its content starts where it did but scrolls under the header and
+   the hint pill, with scroll padding to keep a focused row clear of both. Its navy panels go clear. */
+.gamepadpage_GamepadPage:has(> .controllerconfigurator_ControllerConfiguratorMain), .zzZHPq5ySQ8-:has(> .Q64pj49RJlQ-) {
+  padding-block: 0 !important;
+}
+
+.controllerconfigurator_ControllerConfiguratorMain, .Q64pj49RJlQ- {
+  padding-block: var(--basicui-header-height, 40px) 40px;
+  scroll-padding-block: 60px !important;
+  background: transparent !important;
+}
+
+.controllerconfigurator_TopSection, .Jp6TVvPw4kc-,
+.controllerconfigurator_BottomSection, .NHXiw6qft7c- {
+  background: transparent !important;
+}
+
+/* The controller configurator's settings pages (a trackpad's or a stick's settings, and the like) copy the settings
+   layout under their own names, and get the same look as settings throughout this file. The page fills the screen
+   instead of starting under the header, and its right column scrolls under the header and the hint pill. */
+.controllerconfiguratormapping_PagedSettingsDialog, .nLLXnhj6lvY- {
+  margin-top: 0 !important;
+  height: 100% !important;
+}
+
+/* The overview with the deck drawing: its full-screen column carries the smoke (it's absolutely positioned, and stays
+   so), its navy panel goes clear, and the focused control gets Float's white instead of Steam's blue-grey, its glyph
+   inverted to stay visible on it. */
+.gamepadpage_GamepadPage > .controllerconfiguratorsummary_FlexColumn, .zzZHPq5ySQ8- > .UzTtefQAL4M- {
+  position: absolute;
+}
+
+.controllerconfiguratorsummary_ControllerConfiguratorSummary, .PltMFVlmzCs- {
+  background: transparent !important;
+}
+
+.controllerconfiguratorsummary_ControllerConfiguratorSummary .controllerconfiguratorsummary_DirectAccessButton, .PltMFVlmzCs- ._84ou7T9UNBo- {
+  border-radius: 8px;
+}
+
+.controllerconfiguratorsummary_ControllerConfiguratorSummary .controllerconfiguratorsummary_DirectAccessButton:is(:focus, .gpfocus), .PltMFVlmzCs- ._84ou7T9UNBo-:is(:focus, .gpfocus) {
+  border-color: transparent !important;
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+/* The groups beside the drawing: Steam caps them at 90px and fades their last few pixels, which a group just under
+   the cap (a trackpad's) already reaches, so its focus fill faded out at the bottom. The cap is higher, and the fade
+   only begins past it. They also keep clear of the drawing (and the screen's edge) when highlighted. */
+.controllerconfiguratorsummary_ControllerConfiguratorSummary :is(.controllerconfiguratorsummary_Left, .controllerconfiguratorsummary_Right) .controllerconfiguratorsummary_ControlContainer > .controllerconfiguratorsummary_DirectAccessButton, .PltMFVlmzCs- :is(.KmP2QrDUyeg-, ._1ZN8swRJAvU-) .swd3ABVKWCA- > ._84ou7T9UNBo- {
+  max-height: 120px !important;
+  -webkit-mask-image: linear-gradient(#000 118px, transparent 128px) !important;
+  mask-image: linear-gradient(#000 118px, transparent 128px) !important;
+  margin-inline: 12px;
+}
+
+/* Its title (the layout's name): a page title below the header instead of a small caption at the screen's top edge.
+   It floats there, and the space it took stays (the panel's top padding), so the rest of the page keeps its place. */
+.controllerconfiguratorsummary_FlexColumn > .controllerconfiguratorsummary_ControllerConfiguratorSummary, .UzTtefQAL4M- > .PltMFVlmzCs- {
+  padding-top: 24px !important;
+}
+
+.controllerconfiguratorsummary_FlexColumn > .controllerconfiguratorsummary_ControllerConfiguratorSummary > .controllerconfiguratorsummary_TitleLabel, .UzTtefQAL4M- > .PltMFVlmzCs- > .x1v5QxD41eI- {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  margin: 0 !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.2px;
+  color: var(--float-fg) !important;
+}
+
+/* A layout with several action sets has their tabs at the top, where the title floats: it goes above them, smaller, and
+   as wide as fits beside the status pill on both sides, and the tabs start below the pill. */
+.controllerconfiguratorsummary_ControllerConfiguratorSummary:has(> .controllerconfiguratorsummary_SummaryActionSetSelector) > .controllerconfiguratorsummary_TitleLabel, .PltMFVlmzCs-:has(> .eu5OaKO6jZM-) > .x1v5QxD41eI- {
+  top: 13px;
+  left: 232px;
+  right: 232px;
+  font-size: 14px !important;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.controllerconfiguratorsummary_FlexColumn > .controllerconfiguratorsummary_ControllerConfiguratorSummary > .controllerconfiguratorsummary_SummaryActionSetSelector, .UzTtefQAL4M- > .PltMFVlmzCs- > .eu5OaKO6jZM- {
+  margin-top: 8px;
+}
+
+/* Other controllers' drawings are taller than the Deck's, and reach up into the title (or the tabs) on wide screens:
+   they get the space between it and the groups below. */
+.controllerconfiguratorsummary_FlexColumn > .controllerconfiguratorsummary_ControllerConfiguratorSummary:not(.controller_steamcontroller_neptune, .controller_steamos_handheld) .controllerconfiguratorsummary_BackgroundController, .UzTtefQAL4M- > .PltMFVlmzCs-:not(.controller_steamcontroller_neptune, .controller_steamos_handheld) .qrJwNntvdDc- {
+  margin-block: 46px 4px;
+  height: calc(100% - 61px);
+}
+
+.controllerconfiguratorsummary_FlexColumn > .controllerconfiguratorsummary_ControllerConfiguratorSummary:not(.controller_steamcontroller_neptune, .controller_steamos_handheld):has(> .controllerconfiguratorsummary_SummaryActionSetSelector) .controllerconfiguratorsummary_BackgroundController, .UzTtefQAL4M- > .PltMFVlmzCs-:not(.controller_steamcontroller_neptune, .controller_steamos_handheld):has(> .eu5OaKO6jZM-) .qrJwNntvdDc- {
+  margin-block: 8px 4px;
+  height: calc(100% - 21px);
+}
+
+/* Its labels set their own light colour; on the white they turn dark with the row. */
+.controllerconfiguratorsummary_ControllerConfiguratorSummary .controllerconfiguratorsummary_DirectAccessButton:is(:focus, .gpfocus) *, .PltMFVlmzCs- ._84ou7T9UNBo-:is(:focus, .gpfocus) * {
+  color: var(--float-focus-fg) !important;
+}
+
+.controllerconfiguratorsummary_DirectAccessButton:is(:focus, .gpfocus) img[src*="glyphs"], ._84ou7T9UNBo-:is(:focus, .gpfocus) img[src*="glyphs"] {
+  filter: invert(1);
+}
+
+.controllerconfiguratormapping_RightColumnContainer, .-jNC3dhMBvo- {
+  box-sizing: border-box;
+  height: 100% !important;
+  padding-block: var(--basicui-header-height, 40px) 40px;
+  scroll-padding-block: 60px;
+}
+
+/* SteamGridDB's loading screen covers the page in navy while artwork loads; see-through instead, so its spinner
+   sits over the same smoke. */
+#sgdb-wrap .spinnyboi {
+  background: transparent !important;
+}
+
+/* Its logo there at half size. Scaling keeps it where it was, centred. */
+#sgdb-wrap .spinnyboi > img {
+  transform: scale(0.375) !important;
+}
+
+#sgdb-wrap .spinnyboi.loaded > img {
+  transform: scale(0.3) !important;
+}
+
+/* The size slider beside the Filter buttons: no notches under it, and the same 40px height as the buttons. Its top
+   margin (a card row's gap) is dropped for good, not only on focus, so focusing it no longer moves it. */
+#sgdb-wrap .sgdb-asset-toolbar .size-slider {
+  margin-top: 0 !important;
+  padding-block: 8px !important;
+}
+
+#sgdb-wrap .sgdb-asset-toolbar .size-slider .gamepadslider_SliderNotchContainer, #sgdb-wrap .sgdb-asset-toolbar .size-slider .MG-bKpXBaVY- {
+  display: none;
+}
+
+/* Artwork tiles: rounded like the focus ring, with the artwork clipped to the same corners. A focused tile is raised
+   just above its neighbours' artwork (z-index 1, or 2 while downloading), so its tags slide out over the next tile,
+   but stays below the ring (10000), which the plugin's own raise put it above. On this page the
+   ring sits on the artwork's edge instead of around it, overlapping it by a hair so no seam shows the tags beneath. */
+#sgdb-wrap .focusring_FocusRing, #sgdb-wrap .bXqaBMkoZYQ- {
+  outline-offset: -1px !important;
+}
+
+#sgdb-wrap #images-container .image-wrap,
+#sgdb-wrap #images-container .image-wrap > .thumb,
+#sgdb-wrap #images-container .image-wrap > .dload-overlay {
+  border-radius: 12px;
+}
+
+#sgdb-wrap #images-container .image-wrap > .thumb {
+  overflow: hidden;
+}
+
+#sgdb-wrap #images-container .image-wrap.gpfocus,
+#sgdb-wrap #images-container .image-wrap:hover {
+  z-index: 3 !important;
+}
+
+/* A tile's tags rest hidden under it and slide out to its side on focus. They start below the rounded corner, where
+   the tile's edge is straight, and rest 4px in from its edge, so the edge's antialiasing never shows a sliver of
+   them; the plugin left them peeking out at the corner. Once out, they end where the plugin puts them, 1px under
+   the tile's edge. */
+#sgdb-wrap #images-container .image-wrap .chips {
+  top: 12px !important;
+  right: 4px !important;
+}
+
+#sgdb-wrap #images-container .image-wrap .chips.chips-left {
+  right: auto !important;
+  left: 4px !important;
+}
+
+#sgdb-wrap #images-container .image-wrap:is(.gpfocus, :hover) .chips > .chip {
+  transform: translateX(calc(100% + 3px)) !important;
+}
+
+#sgdb-wrap #images-container .image-wrap:is(.gpfocus, :hover) .chips.chips-left > .chip {
+  transform: translateX(calc(-100% - 3px)) !important;
+}
+
+/* A tag's button glyph (Float's own, swapped in with content) is sized only by a max height, which leaves it out of
+   the tag's width: the label and glyph overflowed the tag. A set size counts it. */
+#sgdb-wrap #images-container .chip > img {
+  width: 1.85em;
+  height: 1.85em;
+}
+
+/* While a tile's artwork loads, the plugin fills the tile with Steam's default game image (blue); a faint neutral
+   fill instead. Once it's loaded, no fill at all: the artwork's thumbnail can be a fraction of a pixel shorter than
+   its tile, and the fill showed through as a line along the bottom. */
+#sgdb-wrap #images-container .image-wrap {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+#sgdb-wrap #images-container .image-wrap:has(> .thumb > [data-loaded="true"]:not(.blur-bg)) {
+  background: none !important;
+}
+
+/* The artist's name under a tile: in from the rounded corner and a little clear of the focus ring. */
+#sgdb-wrap #images-container .asset-box-wrap .author {
+  padding: 6px 0 0 6px !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog .DialogContentTransition, .XmRaTX9nRio- .DialogContentTransition {
+  background: transparent !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog::before, .XmRaTX9nRio-::before,
+.gamepadpagedsettings_PagedSettingsDialog::after, .XmRaTX9nRio-::after,
+.controllerconfiguratormapping_PagedSettingsDialog::before, .nLLXnhj6lvY-::before,
+.controllerconfiguratormapping_PagedSettingsDialog::after, .nLLXnhj6lvY-::after,
+.controllerconfiguratorsummary_FlexColumn::before, .UzTtefQAL4M-::before,
+.controllerconfiguratorsummary_FlexColumn::after, .UzTtefQAL4M-::after,
+.gamepadpage_GamepadPage:has(> .controllerconfigurator_ControllerConfiguratorMain)::before, .zzZHPq5ySQ8-:has(> .Q64pj49RJlQ-)::before,
+.gamepadpage_GamepadPage:has(> .controllerconfigurator_ControllerConfiguratorMain)::after, .zzZHPq5ySQ8-:has(> .Q64pj49RJlQ-)::after,
+#sgdb-wrap::before,
+#sgdb-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog::before, .XmRaTX9nRio-::before,
+.controllerconfiguratormapping_PagedSettingsDialog::before, .nLLXnhj6lvY-::before,
+.controllerconfiguratorsummary_FlexColumn::before, .UzTtefQAL4M-::before,
+.gamepadpage_GamepadPage:has(> .controllerconfigurator_ControllerConfiguratorMain)::before, .zzZHPq5ySQ8-:has(> .Q64pj49RJlQ-)::before,
+#sgdb-wrap::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0028' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.2 0 0 0 -0.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0 / 900px 900px repeat;
+  opacity: 0.036;
+  animation: float-settings-smoke-a 38s ease-in-out infinite alternate;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog::after, .XmRaTX9nRio-::after,
+.controllerconfiguratormapping_PagedSettingsDialog::after, .nLLXnhj6lvY-::after,
+.controllerconfiguratorsummary_FlexColumn::after, .UzTtefQAL4M-::after,
+.gamepadpage_GamepadPage:has(> .controllerconfigurator_ControllerConfiguratorMain)::after, .zzZHPq5ySQ8-:has(> .Q64pj49RJlQ-)::after,
+#sgdb-wrap::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1100' height='1100'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0021' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.0 0 0 0 -0.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0 / 1100px 1100px repeat;
+  opacity: 0.028;
+  animation: float-settings-smoke-b 47s ease-in-out infinite alternate;
+}
+
+/* The smoke stands still while the on-screen keyboard is up. Opening the keyboard shrinks the page to make room, and
+   with the smoke drifting, that took up to twice as long (frames of 150ms and more). The keyboard's container sits
+   next to the page root and only exists while it's up. */
+#MainNavMenu-Rest:has(> ._ZWH4hTDs_Positioner) .gamepadpagedsettings_PagedSettingsDialog::before, #MainNavMenu-Rest:has(> .t8-IJ20rBvg-) .XmRaTX9nRio-::before,
+#MainNavMenu-Rest:has(> ._ZWH4hTDs_Positioner) .gamepadpagedsettings_PagedSettingsDialog::after, #MainNavMenu-Rest:has(> .t8-IJ20rBvg-) .XmRaTX9nRio-::after,
+#MainNavMenu-Rest:has(> ._ZWH4hTDs_Positioner) .controllerconfiguratormapping_PagedSettingsDialog::before, #MainNavMenu-Rest:has(> .t8-IJ20rBvg-) .nLLXnhj6lvY-::before,
+#MainNavMenu-Rest:has(> ._ZWH4hTDs_Positioner) .controllerconfiguratormapping_PagedSettingsDialog::after, #MainNavMenu-Rest:has(> .t8-IJ20rBvg-) .nLLXnhj6lvY-::after,
+#MainNavMenu-Rest:has(> ._ZWH4hTDs_Positioner) .controllerconfiguratorsummary_FlexColumn::before, #MainNavMenu-Rest:has(> .t8-IJ20rBvg-) .UzTtefQAL4M-::before,
+#MainNavMenu-Rest:has(> ._ZWH4hTDs_Positioner) .controllerconfiguratorsummary_FlexColumn::after, #MainNavMenu-Rest:has(> .t8-IJ20rBvg-) .UzTtefQAL4M-::after,
+#MainNavMenu-Rest:has(> ._ZWH4hTDs_Positioner) .gamepadpage_GamepadPage:has(> .controllerconfigurator_ControllerConfiguratorMain)::before, #MainNavMenu-Rest:has(> .t8-IJ20rBvg-) .zzZHPq5ySQ8-:has(> .Q64pj49RJlQ-)::before,
+#MainNavMenu-Rest:has(> ._ZWH4hTDs_Positioner) .gamepadpage_GamepadPage:has(> .controllerconfigurator_ControllerConfiguratorMain)::after, #MainNavMenu-Rest:has(> .t8-IJ20rBvg-) .zzZHPq5ySQ8-:has(> .Q64pj49RJlQ-)::after,
+#MainNavMenu-Rest:has(> :is(._ZWH4hTDs_Positioner, .t8-IJ20rBvg-)) #sgdb-wrap::before,
+#MainNavMenu-Rest:has(> :is(._ZWH4hTDs_Positioner, .t8-IJ20rBvg-)) #sgdb-wrap::after {
+  animation: none !important;
+}
+
+@keyframes float-settings-smoke-a {
+  from {
+    transform: translate(-6%, 3%) scale(1);
+  }
+  to {
+    transform: translate(5%, -4%) scale(1.12);
+  }
+}
+
+@keyframes float-settings-smoke-b {
+  from {
+    transform: translate(6%, -2%) scale(1.1);
+  }
+  to {
+    transform: translate(-4%, 5%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gamepadpagedsettings_PagedSettingsDialog::before, .XmRaTX9nRio-::before,
+  .gamepadpagedsettings_PagedSettingsDialog::after, .XmRaTX9nRio-::after,
+  .controllerconfiguratormapping_PagedSettingsDialog::before, .nLLXnhj6lvY-::before,
+  .controllerconfiguratormapping_PagedSettingsDialog::after, .nLLXnhj6lvY-::after,
+  .controllerconfiguratorsummary_FlexColumn::before, .UzTtefQAL4M-::before,
+  .controllerconfiguratorsummary_FlexColumn::after, .UzTtefQAL4M-::after,
+  .gamepadpage_GamepadPage:has(> .controllerconfigurator_ControllerConfiguratorMain)::before, .zzZHPq5ySQ8-:has(> .Q64pj49RJlQ-)::before,
+  .gamepadpage_GamepadPage:has(> .controllerconfigurator_ControllerConfiguratorMain)::after, .zzZHPq5ySQ8-:has(> .Q64pj49RJlQ-)::after,
+  #sgdb-wrap::before,
+  #sgdb-wrap::after {
+    animation: none;
+  }
+}
+
+/* Settings rows, and every row in the same newer card layout elsewhere (controller screens, plugin pages). Steam now
+   lays them out as separate grey cards with 6px gaps between them; Float keeps one list on the page: no card and no gap, a hairline under each row,
+   the rows' content lined up with the section headings, and the focused row's highlight (controls.css) reaching past
+   the content on both sides. The negative margin cancels Steam's inner padding (20px on screens 1500px and wider).
+   Without the gaps, a focused row also no longer moves: Float's focus style already clears the gap above it. */
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .gamepaddialog_Field.gamepaddialog_Field, .XgL1zVKoM5U- .kwxrGJQL5-4-.kwxrGJQL5-4-,
+.gamepaddialog_Field.gamepaddialog_Field._2CCdODv0vfzOMrEBUzZwfI:not(.size-slider), .kwxrGJQL5-4-.kwxrGJQL5-4-.-ELZx7BKnW4-:not(.size-slider) {
+  margin-top: 0 !important;
+  margin-inline: -12px;
+  background: transparent;
+}
+
+@media (min-width: 1500px) {
+  .gamepadpagedsettings_PagedSettingsDialog_PageContent .gamepaddialog_Field.gamepaddialog_Field, .XgL1zVKoM5U- .kwxrGJQL5-4-.kwxrGJQL5-4-,
+  .gamepaddialog_Field.gamepaddialog_Field._2CCdODv0vfzOMrEBUzZwfI:not(.size-slider), .kwxrGJQL5-4-.kwxrGJQL5-4-.-ELZx7BKnW4-:not(.size-slider) {
+    margin-inline: -20px;
+  }
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .gamepaddialog_Field.gamepaddialog_Field::after, .XgL1zVKoM5U- .kwxrGJQL5-4-.kwxrGJQL5-4-::after,
+.gamepaddialog_Field.gamepaddialog_Field._2CCdODv0vfzOMrEBUzZwfI:not(.size-slider)::after, .kwxrGJQL5-4-.kwxrGJQL5-4-.-ELZx7BKnW4-:not(.size-slider)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -0.5px;
+  height: 1px;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageListColumn, .bJnp2JbJE5I-,
+.controllerconfiguratormapping_PageListColumn, .VREd26ASVCk- {
+  flex: 0 0 226px !important;
+  min-width: 226px !important;
+  max-width: 226px !important;
+  margin: 50px 0 50px 12px;
+  height: auto;
+  padding-bottom: 0 !important;
+  border-radius: var(--float-radius-card);
+  background: var(--float-glass) !important;
+  box-shadow: inset 0 0 0 1px var(--float-stroke);
+  overflow: hidden;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageList, .tDi3vkWVNT8-,
+.controllerconfiguratormapping_PageList,
+.controllerconfiguratormapping_PageListColumn > :has(> .controllerconfiguratormapping_PageListItem), .VREd26ASVCk- > :has(> .ItMVzjEfmKY-) {
+  padding: 8px 0 !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem, ._2z011FprYp4-,
+.controllerconfiguratormapping_PageListItem, .ItMVzjEfmKY- {
+  margin: 1px 8px;
+  padding: 8px 12px !important;
+  /* Steam marks the current tab with a blue left border; the fill below marks it instead. */
+  border: none !important;
+  border-radius: 10px;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+  color: var(--float-fg-soft) !important;
+  background: transparent !important;
+  transform: none !important;
+  clip-path: none !important;
+  animation: none !important;
+}
+
+/* The column is a fixed width, and some translations are longer than it: those wrap rather than get cut off. */
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem, ._2z011FprYp4-,
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem *, ._2z011FprYp4- *,
+.controllerconfiguratormapping_PageListItem, .ItMVzjEfmKY-,
+.controllerconfiguratormapping_PageListItem *, .ItMVzjEfmKY- * {
+  white-space: normal !important;
+}
+
+.gamepadpagedsettings_PageListItem_Icon, .uhMC-cx3wOw- {
+  flex-shrink: 0;
+  margin-right: 12px !important;
+}
+
+.gamepadpagedsettings_PageListItem_Icon svg, .uhMC-cx3wOw- svg {
+  width: 17px;
+  height: 17px;
+}
+
+.gamepadpagedsettings_PageListItem_Icon, .uhMC-cx3wOw- {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active, ._2z011FprYp4-.KlMMMvJKCns-,
+.controllerconfiguratormapping_PageListItem.controllerconfiguratormapping_Active, .ItMVzjEfmKY-.bRxhzIXacjs- {
+  background: var(--float-active) !important;
+  color: var(--float-fg) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus, ._2z011FprYp4-.gpfocus,
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem:focus, ._2z011FprYp4-:focus,
+.controllerconfiguratormapping_PageListItem.gpfocus, .ItMVzjEfmKY-.gpfocus,
+.controllerconfiguratormapping_PageListItem:focus, .ItMVzjEfmKY-:focus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+.gamepadpagedsettings_Separator, .P22D4NZrWWg- {
+  margin: 6px 20px !important;
+  background: var(--float-hairline) !important;
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent .DialogHeader, .XgL1zVKoM5U- .DialogHeader {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.3px;
+}
+
+.SettingsDialogSubHeader {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--float-fg-dim) !important;
+}
+
+.DialogBody .gamepaddialog_Field, .DialogBody .kwxrGJQL5-4- {
+  --field-negative-horizontal-margin: 12px !important;
+}
+
+/* ---------- Backdrop behind Quick Access and the main menu ---------- */
+
+.backgroundglass_BackgroundGlass.backgroundglass_Blur.backgroundglass_DrawBackground, ._85W1mzCisHc-.halRySDxfH4-.U-ZDWOhehX4- {
+  background: rgba(14, 14, 16, 0.32);
+  backdrop-filter: blur(26px) saturate(1.25);
+}
+
+/* ---------- Dialogs ---------- */
+
+.gamepadui_GamepadDialogOverlay .ModalOverlayBackground, .AA-N6ZOc1so- .ModalOverlayBackground {
+  background: rgba(8, 8, 10, 0.55) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+.gamepaddialog_ModalPosition > .gamepaddialog_GamepadDialogContent.DialogContent, ._4UYxIKgcQq4- > .lEqqqt0n--k-.DialogContent {
+  border: none !important;
+  border-radius: 22px !important;
+  background: var(--float-glass-strong) !important;
+  backdrop-filter: blur(var(--float-blur));
+  box-shadow: inset 0 0 0 1px var(--float-stroke), 0 24px 60px rgba(0, 0, 0, 0.5) !important;
+}
+
+.gamepaddialog_ModalPosition .DialogHeader, ._4UYxIKgcQq4- .DialogHeader {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.3px;
+}
+
+.gamepaddialog_ModalPosition .DialogBodyText, ._4UYxIKgcQq4- .DialogBodyText {
+  color: var(--float-fg-soft) !important;
+}
+
+/* ---------- Context menus ---------- */
+
+.gamepadcontextmenu_BasicContextMenuHeader, .q3pFgCOI2yI- {
+  transform: translateY(-10px);
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  background: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Centered menus (dropdowns, options) get the space between the header and the footer, less a little room at each
+   end: Float's hint pill floats 8px up into that space, and a long menu ran under it. The menu's own padding counts
+   toward its height limit, so its rounded ends aren't clipped either. */
+.BasicUIContextMenu {
+  box-sizing: border-box;
+  padding: 12px 0 20px;
+}
+
+.gamepadcontextmenu_contextMenuContents, .OFr-eEHnljA- {
+  box-sizing: border-box !important;
+  padding: 6px !important;
+  border-radius: 18px !important;
+  background: var(--float-glass-strong) !important;
+  backdrop-filter: blur(var(--float-blur));
+  /* Inset stroke only: the container clips overflow, so an outer shadow shows as a square behind the corners. */
+  box-shadow: inset 0 0 0 1px var(--float-stroke) !important;
+  filter: none !important;
+}
+
+.gamepadcontextmenu_contextMenuItem, .O19fZ13-A5w- {
+  min-width: 260px !important;
+  margin: 1px 0 !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: var(--float-fg-soft) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  animation: none !important;
+}
+
+.gamepadcontextmenu_contextMenuItem.library_ContextMenuAction, .O19fZ13-A5w-.OTYVuJUC6q4- {
+  background: transparent !important;
+  color: var(--float-fg) !important;
+  font-weight: 750 !important;
+}
+
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Focused, .O19fZ13-A5w-.I9gEZvVo2Eg-,
+.gamepadcontextmenu_contextMenuItem.gpfocus, .O19fZ13-A5w-.gpfocus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+/* The tick on a chosen item (Steam's is a blue gradient) takes the item's colour, without its shadow:
+   white, dark on the focused row. */
+.gamepadcontextmenu_contextMenuItem svg[class*="Icon_DialogCheck"] path, .O19fZ13-A5w- svg[class*="Icon_DialogCheck"] path {
+  stroke: currentColor !important;
+  filter: none !important;
+}
+
+/* The item whose submenu is open: marked, but not focused. */
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_active:not(.gamepadcontextmenu_Focused):not(.gpfocus), .O19fZ13-A5w-.KeQUqD1Sdrg-:not(.I9gEZvVo2Eg-):not(.gpfocus) {
+  background: var(--float-active) !important;
+  color: var(--float-fg) !important;
+}
+
+/* A submenu floats as its own card beside its parent. */
+.gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents, .OFr-eEHnljA- + .OFr-eEHnljA- {
+  margin-left: 10px !important;
+}
+
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Destructive.gamepadcontextmenu_Focused, .O19fZ13-A5w-.POMfRmARNdU-.I9gEZvVo2Eg-,
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Destructive.gpfocus, .O19fZ13-A5w-.POMfRmARNdU-.gpfocus {
+  background: #ff453a !important;
+  color: #ffffff !important;
+}
+
+.gamepadcontextmenu_ContextMenuSeparator, .kn3J3BWkqGc- {
+  height: 1px !important;
+  min-height: 1px !important;
+  margin: 4px 10px !important;
+  background: var(--float-hairline) !important;
+}
+
+/* ---------- Focus ring overlay (lists, cards) ---------- */
+
+.focusring_FocusRing, .bXqaBMkoZYQ- {
+  border-radius: 12px;
+  outline-offset: 3px !important;
+}
+
+/* ---------- Search ---------- */
+
+.gamepadsearch_ResultTemplateImage, .QNxOM2pwDjk-,
+.gamepadsearch_ResultTemplateImage .libraryassetimage_Container, .QNxOM2pwDjk- .pkvzFzigwfA-,
+.gamepadsearch_ResultTemplateImage img, .QNxOM2pwDjk- img {
+  border-radius: 10px !important;
+}
+
+.gamepadsearch_ResultTemplateImage, .QNxOM2pwDjk- {
+  overflow: hidden;
+}
+
+.gamepadsearch_ResultTemplate.gpfocuswithin .gamepadsearch_ResultTemplateImage, .EDmN9MUMVkg-.gpfocuswithin .QNxOM2pwDjk- {
+  outline: 2px solid var(--float-focus);
+  transform: scale(1.03);
+}
+
+.gamepadsearch_Description, ._2pEfNHw1jpQ- {
+  letter-spacing: 0 !important;
+}
+
+/* ---------- Friends ---------- */
+
+.friendlist.GamepadMode,
+.multiChatDialog.GamepadMode,
+.FriendsListSteamDeckTopSection {
+  background: transparent !important;
+}
+
+#GamepadUI_Full_Root .friendlist.GamepadMode {
+  border-right: 1px solid var(--float-hairline) !important;
+}
+
+.emptyChatDialogs {
+  letter-spacing: 0 !important;
+  color: var(--float-fg-dim) !important;
+}
+
+/* ---------- Settings: content fades out under the floating pills ---------- */
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent, .XgL1zVKoM5U-,
+.controllerconfiguratormapping_RightColumnContainer, .-jNC3dhMBvo- {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 48px, #000 calc(100% - 64px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 48px, #000 calc(100% - 64px), transparent 100%);
+}
+
+.gamepadpagedsettings_PagedSettingsDialog_PageContent a, .XgL1zVKoM5U- a {
+  color: var(--float-fg) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--float-fg-dim);
+}
+
+/* Art that hasn't loaded yet: a faint neutral tile instead of Steam's navy. */
+.libraryassetimage_GreyBackground, .dm2610l2nmE- {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* ---------- Game properties ---------- */
+
+/* Rows reach 12px past the scrolling area on each side (their focus fill and rounded corners live there), but
+   this page scrolls at that area, which would cut them off square. Widen it by the same amount. */
+.appproperties_AppProperties .DialogBody, ._2udqjZxUYZ8- .DialogBody {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  margin-left: -12px;
+  margin-right: -12px;
+}
+
+/* Some rows open with a small gap above them; focusing a row resets its top margin (to undo Steam's own focus
+   offset), which would make these jump. Keep their gap. */
+.appproperties_AppProperties .DialogBody .appproperties_TopGapSmall.gamepaddialog_Field, ._2udqjZxUYZ8- .DialogBody .IN3GpAx-C90-.kwxrGJQL5-4- {
+  margin-top: 5px !important;
+}
+
+.appproperties_AppProperties .DialogBody .appproperties_TopGap.gamepaddialog_Field, ._2udqjZxUYZ8- .DialogBody .bzqehbWXjUg-.kwxrGJQL5-4- {
+  margin-top: 10px !important;
+}
+
+/* Rows here get their own focus fill; Steam's separate focus ring (drawn at the top of the page, outside the
+   properties panel) would add a second outline around them. */
+.gamepadui_BasicHome:has(.appproperties_AppProperties) > .focusring_FocusRingRoot .focusring_FocusRing, .Atj4xeM5i3U-:has(._2udqjZxUYZ8-) > .focusring_FocusRingRoot .bXqaBMkoZYQ-,
+.gamepadui_BasicHome:has(.appproperties_AppProperties) > div > .focusring_FocusRing, .Atj4xeM5i3U-:has(._2udqjZxUYZ8-) > div > .bXqaBMkoZYQ- {
+  display: none !important;
+}
+
+.appproperties_AppProperties .DialogBody .appproperties_BlueHighlight, ._2udqjZxUYZ8- .DialogBody .XFZzei7uqFw- {
+  color: var(--float-fg) !important;
+  font-weight: 650 !important;
+}
+
+/* Checkbox rows: clear like the other rows, the focused one filled. */
+.appproperties_AppProperties .appproperties_Checkbox, ._2udqjZxUYZ8- ._1n5DLMJMFFE- {
+  padding: 9px 12px !important;
+  background: transparent !important;
+  transition: background-color 0.12s ease-out;
+}
+
+.appproperties_AppProperties .appproperties_Checkbox.gpfocus, ._2udqjZxUYZ8- ._1n5DLMJMFFE-.gpfocus,
+.appproperties_AppProperties .appproperties_Checkbox:focus, ._2udqjZxUYZ8- ._1n5DLMJMFFE-:focus {
+  background: var(--float-active) !important;
+  box-shadow: none !important;
+}
+
+/* Betas: a plain list. No header band or zebra stripes; hairlines between rows, the chosen version marked by its
+   radio and a faint fill, the focused row a stronger fill. */
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetaHeaderRow, ._2udqjZxUYZ8- .DialogBody .X1ChXI1mIQg- {
+  background: transparent !important;
+  border-bottom: 1px solid var(--float-hairline);
+  color: var(--float-fg-dim) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetasTable ._zzZzSSlx_BetaRow, ._2udqjZxUYZ8- .DialogBody .m6hn22gN-Zw- ._5riNLTXRS8c- {
+  margin: 2px 0;
+  border-radius: 12px;
+  background: transparent !important;
+  transition: background-color 0.12s ease-out;
+}
+
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetasTable ._zzZzSSlx_BetaRow.appproperties_Selected, ._2udqjZxUYZ8- .DialogBody .m6hn22gN-Zw- ._5riNLTXRS8c-.CJynx1dCb34- {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetasTable ._zzZzSSlx_BetaRow.gpfocuswithin, ._2udqjZxUYZ8- .DialogBody .m6hn22gN-Zw- ._5riNLTXRS8c-.gpfocuswithin {
+  background: var(--float-active) !important;
+}
+
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetaRadioButton, ._2udqjZxUYZ8- .DialogBody .nH9IZR2K0pI-,
+.appproperties_AppProperties .DialogBody ._zzZzSSlx_BetasTable ._zzZzSSlx_BetaRow.appproperties_Selected ._zzZzSSlx_BetaRadioButton, ._2udqjZxUYZ8- .DialogBody .m6hn22gN-Zw- ._5riNLTXRS8c-.CJynx1dCb34- .nH9IZR2K0pI- {
+  width: 40px !important;
+  border-left: none !important;
+}
+
+.appproperties_AppProperties ._zzZzSSlx_BetaRadioButton input[type="radio"], ._2udqjZxUYZ8- .nH9IZR2K0pI- input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+.appproperties_AppProperties ._zzZzSSlx_BetaRadioButton input[type="radio"]:checked, ._2udqjZxUYZ8- .nH9IZR2K0pI- input[type="radio"]:checked {
+  box-shadow: inset 0 0 0 2px var(--float-focus), inset 0 0 0 5px rgba(20, 20, 24, 1), inset 0 0 0 8px var(--float-focus);
+}
+
+/* Controller: the Steam Input status box. */
+.appproperties_AppProperties .DialogBody .appproperties_SteamInputStatusGrid, ._2udqjZxUYZ8- .DialogBody .Hz0kfNgBexQ- {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.appproperties_AppProperties .DialogBody .appproperties_SteamInputStatusGrid .appproperties_Controller .appproperties_ControllerPip.appproperties_ControllerConnected, ._2udqjZxUYZ8- .DialogBody .Hz0kfNgBexQ- .NknO1sRfZe0- .gIYZ7qOenbg-._5qe2YdcniMo- {
+  background: var(--float-fg) !important;
+  filter: none !important;
+}

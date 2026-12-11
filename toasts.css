@@ -1,0 +1,32 @@
+/* Float: pop-up toasts (their own small window at the bottom right). */
+
+html,
+body {
+  background: transparent !important;
+}
+
+.gamepadtoasts_GamepadToastPopup, .bEkR8GP-ayA- {
+  right: 12px !important;
+}
+
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate, .bEkR8GP-ayA- .kg8VJS07NZk- {
+  border-radius: 16px !important;
+  background: rgba(22, 22, 26, 0.94) !important;
+  box-shadow: inset 0 0 0 1px var(--float-stroke), 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.shorttemplates_Title, .RZ1644uUH-k- {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.shorttemplates_Body, ._5LTIC-a3DVw- {
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+
+/* The picture at the left end fills the toast to its edge, over the 1px outline and past the rounded corners. It's
+   clipped 1px inside the outline, with corners to match. The clip reaches past its right edge, so only the left
+   corners are rounded (DeckThemes' validator rejects separate radii per corner in inset()). */
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate > .shorttemplates_ShortLogoDimensions, .bEkR8GP-ayA- .kg8VJS07NZk- > .BXKoUPp7c7k- {
+  clip-path: inset(1px -15px 1px 1px round 15px);
+}

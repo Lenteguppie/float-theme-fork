@@ -1,0 +1,7 @@
+/* Float: the home tabs hidden (theme option). Gamepad navigation skips only elements that are themselves hidden, so hide
+   every element inside, not just the container. */
+.gamepadhome_TabbedContent, .tnXUD5b4-eI-,
+.gamepadhome_TabbedContent .gamepadtabbedpage_GamepadTabbedPage div, .tnXUD5b4-eI- .zlF-Nsad4p4- div,
+.gamepadhome_TabbedContent .gamepadtabbedpage_GamepadTabbedPage button, .tnXUD5b4-eI- .zlF-Nsad4p4- button {
+  display: none !important;
+}

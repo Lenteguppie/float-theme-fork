@@ -1,0 +1,539 @@
+/* Float: shared controls (settings, Quick Access, dialogs): rows, buttons, dropdowns, toggles, sliders. */
+
+/* Rows. Separators stay put while focus moves; the highlight is a rounded layer inset inside the row,
+   so it never covers the lines above and below it. */
+.gamepaddialog_Field, .kwxrGJQL5-4- {
+  border-radius: 12px;
+}
+
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus, .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin, .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin,
+.gamepaddialog_Field.gamepaddialog_Clickable:not(.gamepaddialog_Disabled):hover, .kwxrGJQL5-4-.DEO4wTNKBQY-:not(.tZJ0p3KkoMw-):hover {
+  background: transparent !important;
+  margin-top: 0 !important;
+  border-top: none !important;
+  animation: none !important;
+}
+
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus::after, .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus::after,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin::after, .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin::after {
+  display: block !important;
+}
+
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus::before, .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocus::before,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin::before, .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  z-index: -1;
+  border-radius: 12px;
+  background: var(--float-active);
+  pointer-events: none;
+}
+
+/* When a button, dropdown or text field inside the row has focus, that control turns white; the row stays clear. */
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin:has(button.DialogButton.gpfocus, .gamepaddropdown_DropDownControlButton.gpfocus, [role="combobox"].gpfocus, [role="combobox"]:focus, .Shared_Radio_Group .gpfocus, .gamepaddialog_BasicTextInput.gpfocus)::before, .kwxrGJQL5-4-.ypXE1Kh2LZY-.gpfocuswithin:has(button.DialogButton.gpfocus, .NpNHKlakUCs-.gpfocus, [role="combobox"].gpfocus, [role="combobox"]:focus, .Shared_Radio_Group .gpfocus, .UyZdvt4zZpI-.gpfocus)::before {
+  display: none;
+}
+
+/* Steam's newer card-style rows are filled with a blue-grey. Float turns them into a plain list everywhere (sp.css);
+   a card row it leaves as a card, like SteamGridDB's size slider in a toolbar, gets a neutral grey instead. The class
+   has no readable name yet. */
+.gamepaddialog_Field._2CCdODv0vfzOMrEBUzZwfI, .kwxrGJQL5-4-.-ELZx7BKnW4- {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.gamepaddialog_Field::after, .kwxrGJQL5-4-::after,
+.gamepaddialog_StandaloneFieldSeparator, .PZj-hOZa3Q8- {
+  background: var(--float-hairline) !important;
+}
+
+.gamepaddialog_FieldDescription, ._7IQ7dO6JJsQ- {
+  color: var(--float-fg-dim) !important;
+}
+
+/* Buttons and dropdowns: pills, white when focused */
+button.DialogButton,
+.DialogButton.gamepaddialog_Button, .DialogButton.VCubv9Yx4Q0-,
+.gamepaddropdown_DropDownControlButton, .NpNHKlakUCs- {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 0 0 1px var(--float-hairline) !important;
+  color: var(--float-fg) !important;
+  font-weight: 650 !important;
+  animation: none !important;
+}
+
+button.DialogButton.gpfocus,
+button.DialogButton:focus,
+.DialogButton.gamepaddialog_Button.gpfocus, .DialogButton.VCubv9Yx4Q0-.gpfocus,
+.gamepaddropdown_DropDownControlButton.gpfocus, .NpNHKlakUCs-.gpfocus,
+button.DialogButton.Primary.gpfocus,
+button.DialogButton.Primary:focus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+}
+
+button.DialogButton.gpfocus svg,
+.gamepaddropdown_DropDownControlButton.gpfocus svg, .NpNHKlakUCs-.gpfocus svg {
+  color: var(--float-focus-fg);
+  fill: currentColor;
+}
+
+/* Matched by part of the name: CSS Loader's list would rewrite the full one to a class these buttons don't have. */
+button.DialogButton[class*="estructive"].gpfocus,
+button.DialogButton[class*="estructive"]:focus {
+  background: #ff453a !important;
+  color: #ffffff !important;
+}
+
+/* Dropdowns made of a plain listbox (no button): the same pill. The list opens as a card over a blurred page, like the
+   centred menus, with the options' checkboxes white when ticked. */
+div[role="combobox"][aria-haspopup="listbox"] {
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 0 0 1px var(--float-hairline) !important;
+  color: var(--float-fg) !important;
+}
+
+div[role="combobox"][aria-haspopup="listbox"] span {
+  color: inherit !important;
+  font-weight: 650 !important;
+}
+
+div[role="combobox"][aria-haspopup="listbox"].gpfocus,
+div[role="combobox"][aria-haspopup="listbox"]:focus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+  outline: none !important;
+}
+
+div[role="combobox"][aria-haspopup="listbox"] svg {
+  color: inherit !important;
+}
+
+div:has(> [role="listbox"] > [role="option"][data-selected] [role="checkbox"]) {
+  background: rgba(8, 8, 10, 0.55) !important;
+  backdrop-filter: blur(16px);
+}
+
+[role="listbox"]:has(> [role="option"][data-selected] [role="checkbox"]) {
+  padding: 6px !important;
+  border-radius: 18px !important;
+  background: var(--float-glass-strong) !important;
+  box-shadow: inset 0 0 0 1px var(--float-stroke) !important;
+}
+
+[role="listbox"] > [role="option"][data-selected]:has([role="checkbox"]) {
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: var(--float-fg-soft) !important;
+  outline: none !important;
+}
+
+[role="listbox"] > [role="option"][data-selected]:has([role="checkbox"]).gpfocus,
+[role="listbox"] > [role="option"][data-selected]:has([role="checkbox"]):focus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+[role="listbox"] > [role="option"][data-selected]:has([role="checkbox"]) span {
+  color: inherit !important;
+}
+
+[role="option"][data-selected] [role="checkbox"] > div {
+  border-radius: 6px !important;
+  background: var(--float-faint) !important;
+  color: transparent !important;
+}
+
+[role="option"][data-selected] [role="checkbox"][aria-checked="true"] > div {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+[role="option"][data-selected] [role="checkbox"] svg {
+  color: inherit !important;
+}
+
+/* On the white (focused) option, the white box swaps to dark so it stays visible. */
+[role="option"][data-selected].gpfocus [role="checkbox"][aria-checked="true"] > div,
+[role="option"][data-selected]:focus [role="checkbox"][aria-checked="true"] > div {
+  background: var(--float-focus-fg) !important;
+  color: var(--float-focus) !important;
+}
+
+[role="option"][data-selected].gpfocus [role="checkbox"][aria-checked="false"] > div,
+[role="option"][data-selected]:focus [role="checkbox"][aria-checked="false"] > div {
+  background: rgba(0, 0, 0, 0.16) !important;
+}
+
+/* Toggles: faint track with a white knob when off; solid white track with a dark knob when on. */
+.gamepaddialog_ToggleRail, .mF7P-GaWW84-,
+.gamepaddialog_Field.gpfocuswithin .gamepaddialog_ToggleRail, .kwxrGJQL5-4-.gpfocuswithin .mF7P-GaWW84- {
+  background: var(--float-faint) !important;
+  transition: background 0.18s ease-out;
+}
+
+.gamepaddialog_ToggleRail::before, .mF7P-GaWW84-::before {
+  display: none;
+}
+
+.gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleRail, .afIqIzaVohw-.kYWJ-fTvdPQ- .mF7P-GaWW84- {
+  background: var(--float-focus) !important;
+}
+
+.gamepaddialog_ToggleSwitch, .MGJwtg4H5Gw- {
+  top: 3px !important;
+  bottom: 3px !important;
+  left: 3px !important;
+  width: 16px !important;
+  background: var(--float-fg) !important;
+  box-shadow: none !important;
+  transition: transform 0.18s ease-out, background 0.18s ease-out !important;
+}
+
+.gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleSwitch, .afIqIzaVohw-.kYWJ-fTvdPQ- .MGJwtg4H5Gw- {
+  background: var(--float-focus-fg) !important;
+}
+
+.gamepaddialog_Toggle.gamepaddialog_Disabled, .afIqIzaVohw-.tZJ0p3KkoMw- {
+  opacity: 0.4;
+}
+
+.gamepaddialog_Toggle.gamepaddialog_Disabled .gamepaddialog_ToggleSwitch, .afIqIzaVohw-.tZJ0p3KkoMw- .MGJwtg4H5Gw- {
+  background: var(--float-fg) !important;
+}
+
+/* The row highlight already marks focus; drop Steam's grey halo and knob border. */
+.gamepaddialog_Toggle.gpfocus::after, .afIqIzaVohw-.gpfocus::after {
+  display: none !important;
+}
+
+.gamepaddialog_Toggle.gpfocus .gamepaddialog_ToggleSwitch, .afIqIzaVohw-.gpfocus .MGJwtg4H5Gw- {
+  border: none !important;
+  margin: 0 !important;
+}
+
+/* Segmented choices (radio groups): a faint track, the chosen option filled, the focused one white. */
+.Shared_Radio_Group {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.Shared_Radio_Group .RadioButton {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--float-fg-soft) !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+  animation: none !important;
+}
+
+.Shared_Radio_Group .RadioButton::before {
+  display: none !important;
+}
+
+.Shared_Radio_Group .RadioButton[aria-checked="true"] {
+  background: var(--float-faint) !important;
+  color: var(--float-fg) !important;
+}
+
+.Shared_Radio_Group .RadioButton.gpfocus,
+.Shared_Radio_Group .RadioButton:focus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+/* Sliders: white fill and handle */
+/* The value box beside a slider, filled blue-grey in Steam's newer layout: a faint neutral field. */
+.gamepadslider_EditableValue, .j2YrMR9hDME- {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-radius: 8px;
+}
+
+.gamepadslider_SliderControlAndNotches, .Ct1W6wKv3q8-,
+.gamepadslider_SliderControl, .HsioiS8tolM- {
+  --left-track-color: var(--float-focus);
+}
+
+.gamepadslider_SliderTrack, .bhfWNpXbH4Q- {
+  --left-track-color: var(--float-focus) !important;
+  background: var(--float-faint) !important;
+}
+
+.gamepadslider_SliderHandle, ._1MCEBwX9aDk- {
+  background: var(--float-focus) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+.gamepadslider_SliderNotch > div:not(.gamepadslider_SliderNotchTick), .yUOhceFAk-c- > div:not(._8QUbXerP35s-) {
+  color: var(--float-fg-dim);
+}
+
+/* Notch ticks follow the track: white up to the value, faint after it (Steam's are blue). */
+.gamepadslider_SliderNotchContainer .gamepadslider_SliderNotchTick, .MG-bKpXBaVY- ._8QUbXerP35s- {
+  border-radius: 999px;
+  background-color: var(--float-faint);
+}
+
+.gamepadslider_SliderNotchContainer .gamepadslider_SliderNotchTick.gamepadslider_TickActive, .MG-bKpXBaVY- ._8QUbXerP35s-.Bn3jk5M5rr0- {
+  background-color: var(--float-focus);
+}
+
+/* Checkbox rows: a quiet rounded row, the box a rounded square that turns white with a dark tick. The tick's plain class
+   name is also an old name in CSS Loader's list, which would rewrite it to a class that no longer exists, so it's matched
+   by part of the name. Only real checkboxes get it: things drawn to look like one may colour their own tick. */
+.DialogCheckbox_Container {
+  border-radius: 12px !important;
+}
+
+.DialogCheckbox {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  background: var(--float-faint) !important;
+  box-shadow: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.DialogCheckbox[role="checkbox"] svg[class*="Icon_DialogCheck"],
+.DialogCheckbox_Container .DialogCheckbox svg[class*="Icon_DialogCheck"] {
+  margin: 0 !important;
+  width: 14px !important;
+  height: 14px !important;
+}
+
+.DialogCheckbox.Active {
+  background: var(--float-focus) !important;
+}
+
+.DialogCheckbox.Active[role="checkbox"] svg[class*="Icon_DialogCheck"] path,
+.DialogCheckbox_Container .DialogCheckbox.Active svg[class*="Icon_DialogCheck"] path {
+  stroke: var(--float-focus-fg) !important;
+  fill: none !important;
+}
+
+/* Text fields: rounded, faint, upright placeholder; white while editing. */
+.gamepaddialog_BasicTextInput, .UyZdvt4zZpI-,
+.DialogTextInputBase {
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  box-shadow: none !important;
+}
+
+.gamepaddialog_BasicTextInput.gpfocus, .UyZdvt4zZpI-.gpfocus,
+.gamepaddialog_BasicTextInput:focus, .UyZdvt4zZpI-:focus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+.gamepaddialog_BasicTextInput::placeholder, .UyZdvt4zZpI-::placeholder,
+.DialogInputPlaceholder::placeholder {
+  font-style: normal !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.gamepaddialog_BasicTextInput.gpfocus::placeholder, .UyZdvt4zZpI-.gpfocus::placeholder,
+.gamepaddialog_BasicTextInput:focus::placeholder, .UyZdvt4zZpI-:focus::placeholder {
+  color: rgba(17, 17, 20, 0.45) !important;
+}
+
+/* The "Controller settings" button under a game's controller summary: a pill like the other buttons. */
+.controllerconfiguratorsummary_ConfigButton, ._8-gNXj-2et4- {
+  margin-bottom: 14px !important;
+  border-radius: 999px !important;
+  padding-left: 22px !important;
+  padding-right: 22px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: var(--float-fg) !important;
+  font-weight: 650 !important;
+  animation: none !important;
+}
+
+.controllerconfiguratorsummary_ConfigButton.gpfocus, ._8-gNXj-2et4-.gpfocus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+/* Controller glyph images (Float's and Steam's are both white) disappear on a white focused row or button:
+   invert them there, as Steam does on its on-screen keyboard. */
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus img, ._2z011FprYp4-.gpfocus img,
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem:focus img, ._2z011FprYp4-:focus img,
+button.DialogButton.gpfocus img[src*="glyphs"],
+.DialogButton.gamepaddialog_Button.gpfocus img[src*="glyphs"], .DialogButton.VCubv9Yx4Q0-.gpfocus img[src*="glyphs"],
+.gamepaddropdown_DropDownControlButton.gpfocus img[src*="glyphs"], .NpNHKlakUCs-.gpfocus img[src*="glyphs"] {
+  filter: invert(1) !important;
+}
+
+/* Sidebar icons drawn with fixed light colours (not the text colour) stay faint on the white focused row. */
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus svg, ._2z011FprYp4-.gpfocus svg,
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem:focus svg, ._2z011FprYp4-:focus svg {
+  filter: brightness(0);
+}
+
+/* Keyboard key hints. With a keyboard in use, Steam shows keys instead of controller glyphs: an image-role group of
+   keycaps (a hidden box per key, its name inside) with a "+" between keys of a combination. Drawn like Float's
+   controller glyphs: a faint rounded key with its name in white, and no 3D edge. Matched by structure, since these
+   classes have no readable names to target. */
+div[role="img"]:has(> div[aria-hidden="true"] > div) {
+  gap: 3px;
+}
+
+div[role="img"] > div[aria-hidden="true"]:has(> div) {
+  box-sizing: border-box;
+  height: 15px;
+  margin: 0;
+  padding: 0 5px;
+  border: none;
+  border-radius: 4px;
+  background: var(--float-faint);
+  color: var(--float-fg);
+  font-size: 9.5px;
+  font-weight: 750;
+  line-height: 15px;
+  letter-spacing: 0.02em;
+}
+
+div[role="img"] > div[aria-hidden="true"]:has(> div)::before,
+div[role="img"] > div[aria-hidden="true"]:has(> div)::after {
+  display: none;
+}
+
+div[role="img"] > div[aria-hidden="true"] > div {
+  line-height: inherit;
+  font-weight: inherit;
+}
+
+/* The "+" in a combination. */
+div[role="img"]:has(> div[aria-hidden="true"] > div) > div[aria-hidden="true"]:not(:has(> div)) {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--float-fg-dim);
+}
+
+/* On a white, focused row: a dark key. */
+.gpfocus div[role="img"] > div[aria-hidden="true"]:has(> div) {
+  background: rgba(17, 17, 20, 0.12);
+  color: var(--float-focus-fg);
+}
+
+/* The hint pill sizes each glyph as a 15px square; a key is as wide as its name. */
+#Footer div[role="img"].actionbuttonlegenditem_FooterGlyphSize, #Footer div[role="img"].xq-Lll3Z1M8- {
+  width: auto;
+}
+
+/* The tab bar's shoulder-button hints, dimmed like the L1 / R1 glyphs they replace. */
+.gamepadtabbedpage_Glyphs div[role="img"], .aeX2o5a--Zk- div[role="img"] {
+  padding: 0 2px;
+  opacity: 0.75;
+}
+
+/* ---------- Footer: a centered floating pill of button hints ---------- */
+
+#Footer.footer_BasicFooter, #Footer._7byyHZsSfW4- {
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  width: fit-content;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: none;
+  border-image: none;
+  /* Hints, not controls: a lighter pill with dimmed contents, so it recedes behind the screen it describes. */
+  background: rgba(16, 16, 20, 0.28);
+  backdrop-filter: blur(var(--float-blur));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+#Footer .footer_FooterLegend, #Footer .Yxmu0m3ras8- {
+  padding: 0;
+  gap: 4px;
+  opacity: 0.42;
+}
+
+#Footer .footer_Spacer, #Footer .aWCEIK8DcZQ- {
+  display: none;
+}
+
+#Footer .actionbuttonlegenditem_ActionButtonLegend, #Footer .LdHZSeIV2QE- {
+  padding: 6px 6px;
+  border-radius: 999px;
+}
+
+#Footer .actionbuttonlegenditem_ActionButtonLabel, #Footer .s041b-98ijs- {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--float-fg-soft);
+}
+
+#Footer .actionbuttonlegenditem_FooterGlyphSize, #Footer .xq-Lll3Z1M8- {
+  width: 15px;
+  height: 15px;
+}
+
+/* The STEAM pill is also matched by its drawing: the first shape is the pill, the rest are its letters. */
+#Footer .footericons_Background,
+#Footer svg[viewBox="0 0 100 36"] > path:first-child:not(:only-child) {
+  fill: var(--float-faint);
+}
+
+#Footer .footericons_Foreground,
+#Footer svg[viewBox="0 0 100 36"] > path + path {
+  fill: var(--float-fg);
+}
+
+/* Pill-shaped glyphs (Options, View) are drawn small inside a square box; give them room to match STEAM. */
+#Footer img[src$="sd_button_menu.svg"],
+#Footer img[src$="sd_button_view.svg"] {
+  width: 26px !important;
+  height: 26px !important;
+  margin: -6px 0;
+}
+
+#Footer .actionbuttonlegenditem_ActionButtonGlyph svg, #Footer .kDLUQwzOLcA- svg {
+  height: 13px;
+  width: auto;
+}
+
+/* ---------- Controller layout: the drawing of the controller, on its own page and in the Steam menu in a game ---------- */
+
+/* Steam's drawing of the Deck fills its body with navy; Float's copy (images/) is just its lines. */
+.controller_steamcontroller_neptune .controllerconfiguratorsummary_BackgroundController, .controller_steamcontroller_neptune .qrJwNntvdDc-,
+.controller_steamos_handheld .controllerconfiguratorsummary_BackgroundController, .controller_steamos_handheld .qrJwNntvdDc- {
+  background-image: url("/themes_custom/Float/images/controller_config_controller_steam_deck.svg?v=96f8a20b") !important;
+}
+
+/* The Steam Controller's has thick white lines; Float's copy has the Deck's thin grey ones. */
+.controller_steamcontroller_triton .controllerconfiguratorsummary_BackgroundController, .controller_steamcontroller_triton .qrJwNntvdDc- {
+  background-image: url("/themes_custom/Float/images/controller_config_controller_triton.svg?v=2a78a271") !important;
+}
+
+/* The others are pictures with a navy body. This draws them all in the same grey, as opaque as they were bright, so the
+   body goes and faint lines stay, whatever is behind them. */
+.controllerconfiguratorsummary_ControllerConfiguratorSummary:not(.controller_steamcontroller_neptune, .controller_steamos_handheld, .controller_steamcontroller_triton, .controller_ps3, .controller_mobile_touch) .controllerconfiguratorsummary_BackgroundController, .PltMFVlmzCs-:not(.controller_steamcontroller_neptune, .controller_steamos_handheld, .controller_steamcontroller_triton, .controller_ps3, .controller_mobile_touch) .qrJwNntvdDc- {
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .545 0 0 0 0 .573 0 0 0 0 .604 .5 1 .4 0 -.22'/%3E%3C/filter%3E%3C/svg%3E#f");
+}
+
+/* A photo and a solid panel: nothing to keep but a faded version. */
+.controllerconfiguratorsummary_ControllerConfiguratorSummary:is(.controller_ps3, .controller_mobile_touch) .controllerconfiguratorsummary_BackgroundController, .PltMFVlmzCs-:is(.controller_ps3, .controller_mobile_touch) .qrJwNntvdDc- {
+  filter: grayscale(1);
+}
+
+/* These few are brighter or have thicker lines than the rest. */
+.controllerconfiguratorsummary_ControllerConfiguratorSummary:is(.controller_ps3, .controller_mobile_touch, .controller_steamframe_pair, .controller_switch_joycon_left, .controller_switch_joycon_right, .controller_switch_joycon_pair) .controllerconfiguratorsummary_BackgroundController, .PltMFVlmzCs-:is(.controller_ps3, .controller_mobile_touch, .controller_steamframe_pair, .controller_switch_joycon_left, .controller_switch_joycon_right, .controller_switch_joycon_pair) .qrJwNntvdDc- {
+  opacity: 0.5;
+}

@@ -1,0 +1,4 @@
+/* Float, "Cover size" option: small. A multiplier on each home layout's own cover scale. */
+:root {
+  --float-cover-size: 0.83;
+}

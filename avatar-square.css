@@ -1,0 +1,33 @@
+/* Float: a square avatar (theme option), with the pill's end beside it squared to match. */
+:root {
+  --float-avatar-framed-radius: 3.5px;
+  --float-avatar-framed-photo-radius: 0;
+}
+
+/* Each corner's radius is an exact size: one much larger than the pill is tall would shrink the others with it. */
+html #header.header_Header::before, html #header.fWRX0yh9hj0-::before {
+  border-radius: 15px 7px 7px 15px;
+}
+
+#header_profile.header_HeaderItem .header_CurrentUserAvatar, #header_profile.b2KPbm3TAf0- ._1sxQzJMAGQg-,
+#header_profile.header_HeaderItem .header_CurrentUserAvatar .steamavatar_avatarHolder, #header_profile.b2KPbm3TAf0- ._1sxQzJMAGQg- .smhvevvCFp8-,
+#header .header_CurrentUserAvatar .steamavatar_avatar, #header ._1sxQzJMAGQg- .SZjygYPGg9E- {
+  width: 22px;
+  height: 22px;
+}
+
+#header_profile.header_HeaderItem .header_CurrentUserAvatar .steamavatar_avatarHolder, #header_profile.b2KPbm3TAf0- ._1sxQzJMAGQg- .smhvevvCFp8-,
+#header .header_CurrentUserAvatar .steamavatar_avatar, #header ._1sxQzJMAGQg- .SZjygYPGg9E- {
+  border-radius: 3.5px;
+}
+
+/* Focused: an outline rather than a white box behind the photo. The same white lies under the photo, so nothing dark
+   shows along the seam between the two. */
+#header #header_profile.header_HeaderItem:is(.gpfocus, .gpfocuswithin), #header #header_profile.b2KPbm3TAf0-:is(.gpfocus, .gpfocuswithin) {
+  background: none !important;
+}
+
+#header #header_profile.header_HeaderItem:is(.gpfocus, .gpfocuswithin) .steamavatar_avatarHolder, #header #header_profile.b2KPbm3TAf0-:is(.gpfocus, .gpfocuswithin) .smhvevvCFp8- {
+  outline: 2px solid var(--float-focus);
+  background: var(--float-focus);
+}

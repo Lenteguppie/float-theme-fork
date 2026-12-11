@@ -1,0 +1,160 @@
+{
+  "name": "Float",
+  "display_name": "Float",
+  "author": "andrefgneves",
+  "description": "A minimal, art-first theme: frosted, floating pills and cards over your games' art, white for focus, and Manrope type. Works on Steam's beta too. Options: Home layout (Banner or Shelf), Cover size, Shelf blur, Home tabs (turn off to hide What's New, Friends and Recommended), Keyboard (turn off to keep Steam's own on-screen keyboard), Round avatar (turn off for a square one), and Hide avatar frame (turn off to show your Steam profile's avatar frame).\n\nNewer versions reach GitHub first: https://github.com/andrefgneves/float\n\nOptional, down to taste: if you use the SteamGridDB plugin, turning on \"Matching Recents Capsule\" in its settings shows your most recently played game as a portrait cover like the rest of the home row, instead of Steam's wide one. Float looks fine either way.\n\nCredits: controller button glyphs and the Steam Deck and Steam Controller drawings are Steam's own (© Valve), recoloured. Manrope © The Manrope Project Authors, under the SIL Open Font License (included).",
+  "target": "System-Wide",
+  "version": "v1.2.0",
+  "manifest_version": 9,
+  "flags": [
+    "REQUIRE_NAV_PATCH"
+  ],
+  "inject": {
+    "shared.css": [
+      "SP",
+      "QuickAccess",
+      "MainMenu",
+      "notificationtoasts_.*"
+    ],
+    "header.css": [
+      "SP",
+      "QuickAccess"
+    ],
+    "controls.css": [
+      "SP",
+      "QuickAccess",
+      "MainMenu"
+    ],
+    "sp.css": [
+      "SP"
+    ],
+    "qam.css": [
+      "QuickAccess"
+    ],
+    "mainmenu.css": [
+      "MainMenu"
+    ],
+    "toasts.css": [
+      "notificationtoasts_.*"
+    ],
+    "glyphs.css": [
+      "SP",
+      "QuickAccess"
+    ]
+  },
+  "patches": {
+    "Home layout": {
+      "type": "dropdown",
+      "default": "Banner",
+      "values": {
+        "Banner": {},
+        "Shelf": {
+          "home-shelf.css": [
+            "SP"
+          ]
+        }
+      }
+    },
+    "Cover size": {
+      "type": "slider",
+      "default": "Medium",
+      "values": {
+        "Small": {
+          "cover-size/small.css": [
+            "SP"
+          ]
+        },
+        "Medium": {},
+        "Large": {
+          "cover-size/large.css": [
+            "SP"
+          ]
+        }
+      }
+    },
+    "Shelf blur": {
+      "type": "slider",
+      "default": "Medium",
+      "values": {
+        "Off": {
+          "shelf-blur/off.css": [
+            "SP"
+          ]
+        },
+        "Light": {
+          "shelf-blur/light.css": [
+            "SP"
+          ]
+        },
+        "Medium": {
+          "shelf-blur/medium.css": [
+            "SP"
+          ]
+        },
+        "Strong": {}
+      }
+    },
+    "Keyboard": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "Yes": {
+          "keyboard.css": [
+            "SP"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Home tabs": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "Yes": {},
+        "No": {
+          "home-tabs-hidden.css": [
+            "SP"
+          ]
+        }
+      }
+    },
+    "Game page": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "Yes": {
+          "game-page.css": [
+            "SP"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Round avatar": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "Yes": {},
+        "No": {
+          "avatar-square.css": [
+            "SP",
+            "QuickAccess"
+          ]
+        }
+      }
+    },
+    "Hide avatar frame": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "Yes": {},
+        "No": {
+          "avatar-frame.css": [
+            "SP",
+            "QuickAccess"
+          ]
+        }
+      }
+    }
+  }
+}

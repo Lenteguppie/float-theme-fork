@@ -1,0 +1,238 @@
+/* Float: on-screen keyboard, "solid dock". Steam stacks the keyboard below the page (which shrinks to the space
+   above), so it is styled as a deck attached to the bottom edge: opaque, rounded top corners, a hairline along
+   the top, solid dark key tiles, and the focused key in white. Sizes are CSS px (the UI renders at 1.2x).
+
+   Steam's keyboard themes (Settings > Keyboard) each add their own colours, glows, overlays and image filters;
+   everything below overrides those, so the keyboard looks the same whichever theme is selected. */
+
+:root {
+  --float-kb-dock: #141417;
+  --float-kb-key: #25252b;
+  --float-kb-key-word: #1c1c21;
+  --float-kb-key-on: #3a3a42;
+}
+
+.virtualkeyboardcontainer_VirtualKeyboardContainer, .bJ4Imc3knvY- {
+  background: var(--float-base) !important;
+}
+
+.virtualkeyboard_Keyboard, .cpMYQEmzrwE- {
+  margin: 0;
+  padding: 7.5px 7.5px 6px !important;
+  border-radius: 22px 22px 0 0;
+  background: var(--float-kb-dock) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Hit areas keep Steam's sizes; the gaps between keys come from their padding. */
+.virtualkeyboard_KeyboardKeyHitArea, .-W7sDXmECCQ- {
+  padding: 2.5px !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey, .cpMYQEmzrwE- .XAg5S4OXHfs- {
+  border-radius: 9px;
+  background: var(--float-kb-key) !important;
+  color: var(--float-fg) !important;
+  font-size: 17.5px;
+  font-weight: 600;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  transition: background-color 0.12s ease-out, color 0.12s ease-out, border-width 0.24s ease-out;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey::before, .cpMYQEmzrwE- .XAg5S4OXHfs-::before,
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey::after, .cpMYQEmzrwE- .XAg5S4OXHfs-::after {
+  display: none !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey img, .cpMYQEmzrwE- .XAg5S4OXHfs- img {
+  filter: none !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey svg, .cpMYQEmzrwE- .XAg5S4OXHfs- svg {
+  width: 18px;
+  height: 18px;
+  color: inherit;
+  fill: currentColor;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey > span, .cpMYQEmzrwE- .XAg5S4OXHfs- > span {
+  margin: 0;
+}
+
+/* Word keys (Tab, Caps, Shift, Enter, Backspace, Paste, the icon keys): a shade darker, smaller and quieter labels.
+   Steam pins the controller glyph into a corner and the word to the bottom; centre them side by side, glyph first.
+   The key names are matched as quoted attributes: CSS Loader's class translations wrongly map .KeyTheme_Enter
+   onto the class every key has. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardMetaKey, .cpMYQEmzrwE- .Y7HgSPG7nKU-,
+.virtualkeyboard_Keyboard [class~='KeyTheme_Tab'], .cpMYQEmzrwE- [class~='KeyTheme_Tab'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_CapsLock'], .cpMYQEmzrwE- [class~='KeyTheme_CapsLock'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_Shift'], .cpMYQEmzrwE- [class~='KeyTheme_Shift'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_Enter'], .cpMYQEmzrwE- [class~='KeyTheme_Enter'],
+.virtualkeyboard_Keyboard [class~='KeyTheme_Backspace'], .cpMYQEmzrwE- [class~='KeyTheme_Backspace'] {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center !important;
+  gap: 7px;
+  background: var(--float-kb-key-word) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey .virtualkeyboard_ActionButtonGlyph, .cpMYQEmzrwE- .XAg5S4OXHfs- .SZvaCvazDBI- {
+  position: static !important;
+  order: -1;
+  display: flex;
+  height: 16px;
+}
+
+.virtualkeyboard_ActionButtonGlyph img, .SZvaCvazDBI- img {
+  height: 16px;
+}
+
+/* The space bar: a plain key tile, its Y glyph at the left. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardSpacebar, .cpMYQEmzrwE- .w7mEV8tCeIw- {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 12px;
+  background: var(--float-kb-key) !important;
+}
+
+/* Shifted symbols sit small and dim above the label, like a printed keycap. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey .virtualkeyboard_ShiftedLabel:not(.virtualkeyboard_ShiftActive), .cpMYQEmzrwE- .XAg5S4OXHfs- .GNi-OsGvbYw-:not(.Ibaep-9Tp1s-) {
+  opacity: 1;
+  color: rgba(255, 255, 255, 0.38) !important;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  margin: 0 0 2px !important;
+  transform: none;
+}
+
+/* Arrow keys carry their shifted icon (Home/End) above too; with no room for it, keep it hidden until Shift. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardMetaKey > .virtualkeyboard_ShiftedLabel:not(.virtualkeyboard_ShiftActive), .cpMYQEmzrwE- .Y7HgSPG7nKU- > .GNi-OsGvbYw-:not(.Ibaep-9Tp1s-) {
+  display: none;
+}
+
+/* With Shift on, Steam marks the shifted symbol ShiftActive (dropping ShiftedLabel) and fades the label: lay the
+   symbol over the key, centred, at the label's size. Icon keys (the arrows become up/down) keep it in the row
+   instead, and lift the hidden icon out of the way. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey:not(.virtualkeyboard_KeyboardMetaKey) > .virtualkeyboard_ShiftActive, .cpMYQEmzrwE- .XAg5S4OXHfs-:not(.Y7HgSPG7nKU-) > .Ibaep-9Tp1s- {
+  position: absolute !important;
+  inset: 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  color: inherit !important;
+  font-size: 17.5px !important;
+  font-weight: 600 !important;
+  line-height: normal !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardMetaKey > .virtualkeyboard_ShiftActive, .cpMYQEmzrwE- .Y7HgSPG7nKU- > .Ibaep-9Tp1s- {
+  transform: none !important;
+  margin: 0 !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey .virtualkeyboard_InactiveLabel, .cpMYQEmzrwE- .XAg5S4OXHfs- .chZMRFf8o68- {
+  opacity: 0 !important;
+  transform: none !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardMetaKey > .virtualkeyboard_InactiveLabel, .cpMYQEmzrwE- .Y7HgSPG7nKU- > .chZMRFf8o68- {
+  position: absolute !important;
+}
+
+/* A modifier that is switched on (Caps, or Shift for the next key): a lighter tile and full-strength label. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_ToggleOn, .cpMYQEmzrwE- .XAg5S4OXHfs-.QmStNMZJmpg-,
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_ToggleOneShot, .cpMYQEmzrwE- .XAg5S4OXHfs-.ASUFrmVCLl8- {
+  background: var(--float-kb-key-on) !important;
+  color: var(--float-fg) !important;
+}
+
+/* Focused key: white. Pressed: the same, a touch dimmer. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Focused, .cpMYQEmzrwE- .XAg5S4OXHfs-.KYyL28hMlIs-,
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Touched, .cpMYQEmzrwE- .XAg5S4OXHfs-.tbXym3vGPwE- {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey:is(.virtualkeyboard_Focused, .virtualkeyboard_Touched) .virtualkeyboard_ShiftedLabel:not(.virtualkeyboard_ShiftActive), .cpMYQEmzrwE- .XAg5S4OXHfs-:is(.KYyL28hMlIs-, .tbXym3vGPwE-) .GNi-OsGvbYw-:not(.Ibaep-9Tp1s-) {
+  color: rgba(17, 17, 20, 0.5) !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Touched:not(.virtualkeyboard_Focused), .cpMYQEmzrwE- .XAg5S4OXHfs-.tbXym3vGPwE-:not(.KYyL28hMlIs-) {
+  background: rgba(255, 255, 255, 0.75) !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Focused img, .cpMYQEmzrwE- .XAg5S4OXHfs-.KYyL28hMlIs- img,
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Touched img, .cpMYQEmzrwE- .XAg5S4OXHfs-.tbXym3vGPwE- img {
+  filter: invert(1) !important;
+}
+
+/* A pressed key shrinks, which shows on a key that's already white too: its background stops short of its box by the
+   same amount on every side, however wide it is. A key is only marked while it's held, so it shrinks at once and springs
+   back slowly: a quick tap still shows. The colour rules above reset where the background stops, so it's set over all of
+   them. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKeyHitArea > .virtualkeyboard_KeyboardKey.virtualkeyboard_KeyboardKey.virtualkeyboard_KeyboardKey, .cpMYQEmzrwE- .-W7sDXmECCQ- > .XAg5S4OXHfs-.XAg5S4OXHfs-.XAg5S4OXHfs- {
+  background-clip: padding-box !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardKey.virtualkeyboard_Touched, .cpMYQEmzrwE- .XAg5S4OXHfs-.tbXym3vGPwE- {
+  border-width: 4px;
+  transition-duration: 0.12s, 0.12s, 0.03s;
+}
+
+/* Holding a key opens a row of its variants (accented letters, and an emoji's skin tones) over the row beside it: a
+   floating bar, aligned with the key, with the focused one in white like a key. */
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardExtendedRow, .cpMYQEmzrwE- .DEMdL87-bnY- {
+  box-sizing: border-box;
+  display: flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--float-kb-key-on) !important;
+  box-shadow: inset 0 0 0 1px var(--float-stroke), 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardExtendedRow.virtualkeyboard_Right, .cpMYQEmzrwE- .DEMdL87-bnY-.SIpcu8z5Xzo- {
+  left: 2.5px;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardExtendedRow.virtualkeyboard_Left, .cpMYQEmzrwE- .DEMdL87-bnY-.hSentoQakgg- {
+  right: 2.5px;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardExtendedKey, .cpMYQEmzrwE- ._2fT2jXzC0nA- {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: transparent !important;
+  color: var(--float-fg) !important;
+  font-size: 17.5px;
+  font-weight: 600;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  transition: background-color 0.12s ease-out, color 0.12s ease-out;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardExtendedKey::before, .cpMYQEmzrwE- ._2fT2jXzC0nA-::before,
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardExtendedKey::after, .cpMYQEmzrwE- ._2fT2jXzC0nA-::after {
+  display: none !important;
+}
+
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardExtendedKey.virtualkeyboard_Focused, .cpMYQEmzrwE- ._2fT2jXzC0nA-.KYyL28hMlIs-,
+.virtualkeyboard_Keyboard .virtualkeyboard_KeyboardExtendedKey.virtualkeyboard_Touched, .cpMYQEmzrwE- ._2fT2jXzC0nA-.tbXym3vGPwE- {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}

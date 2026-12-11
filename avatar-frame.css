@@ -1,0 +1,52 @@
+/* Float: the avatar's frame shown (theme option), for people who have one. Steam draws a frame over the photo at 1.2 times its
+   size. Here the frame is 22px and the photo is as much smaller. The two and the focus outline are laid out in one box,
+   not scaled, so they line up to the pixel. */
+#header .header_CurrentUserAvatar:has(.steamavatar_avatarFrame), #header ._1sxQzJMAGQg-:has(._2KbeoaNSkCU-) {
+  width: 22px;
+  height: 22px;
+}
+
+#header .header_CurrentUserAvatar:has(.steamavatar_avatarFrame) .steamavatar_avatarHolder, #header ._1sxQzJMAGQg-:has(._2KbeoaNSkCU-) .smhvevvCFp8- {
+  display: block;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--float-avatar-framed-radius, 999px);
+  overflow: visible;
+}
+
+#header .header_CurrentUserAvatar .steamavatar_avatarHolder:has(> .steamavatar_avatarFrame) > .steamavatar_avatar, #header ._1sxQzJMAGQg- .smhvevvCFp8-:has(> ._2KbeoaNSkCU-) > .SZjygYPGg9E- {
+  position: absolute;
+  top: 1.8333px;
+  left: 1.8333px;
+  width: 18.3333px;
+  height: 18.3333px;
+  border-radius: var(--float-avatar-framed-photo-radius, 999px);
+  /* Steam's shadow would fall on the focus outline. */
+  box-shadow: none;
+}
+
+#header .header_CurrentUserAvatar .steamavatar_avatarHolder > .steamavatar_avatarFrame, #header ._1sxQzJMAGQg- .smhvevvCFp8- > ._2KbeoaNSkCU- {
+  display: block;
+  inset: 0;
+  width: 22px;
+  height: 22px;
+  transform: none;
+}
+
+#header .header_CurrentUserAvatar .steamavatar_avatarHolder > .steamavatar_avatarFrame > .steamavatar_avatarFrameImg, #header ._1sxQzJMAGQg- .smhvevvCFp8- > ._2KbeoaNSkCU- > .I42isOrglng- {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+}
+
+/* Focused: an outline around the frame rather than a white disc behind it. */
+#header #header_profile.header_HeaderItem:has(.steamavatar_avatarFrame):is(.gpfocus, .gpfocuswithin), #header #header_profile.b2KPbm3TAf0-:has(._2KbeoaNSkCU-):is(.gpfocus, .gpfocuswithin) {
+  background: none !important;
+}
+
+#header #header_profile.header_HeaderItem:has(.steamavatar_avatarFrame):is(.gpfocus, .gpfocuswithin) .steamavatar_avatarHolder, #header #header_profile.b2KPbm3TAf0-:has(._2KbeoaNSkCU-):is(.gpfocus, .gpfocuswithin) .smhvevvCFp8- {
+  outline: 2px solid var(--float-focus);
+  background: none;
+}

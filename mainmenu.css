@@ -1,0 +1,508 @@
+/* Float: Steam main menu (its own 240px window at the left edge).
+   Item classes are mistranslated by CSS Loader right now, so items are matched structurally. */
+
+html,
+body,
+#MainNavMenuContainer {
+  background: transparent;
+}
+
+/* As tall as its items, up to the space between the header and the hints, and centred on the screen. */
+.mainmenu_Menu, .cTzdmBsj0u8- {
+  margin: auto 0 auto 10px !important;
+  width: 226px !important;
+  height: fit-content !important;
+  max-height: calc(100% - 96px);
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: var(--float-radius-card);
+  background: var(--float-glass-card) !important;
+  box-shadow: inset 0 0 0 1px var(--float-stroke);
+  overflow: hidden;
+}
+
+/* Items. Each sits in a box of Steam's that clips it, and those boxes shrink when the screen is too short for the
+   menu (a larger interface scale), while Steam's items keep a fixed 48px. The items shrink with their boxes instead,
+   so a rounded fill isn't cut flat at the top and bottom. */
+.mainmenu_Menu > div, .cTzdmBsj0u8- > div {
+  width: 100% !important;
+  align-self: stretch;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+}
+
+.mainmenu_Menu > div > div, .cTzdmBsj0u8- > div > div {
+  width: 100% !important;
+  box-sizing: border-box;
+  justify-content: flex-start !important;
+  flex: 0 1 48px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 48px !important;
+  margin: 1px 0 !important;
+  padding: 0 10px 0 14px !important;
+  border-radius: 12px;
+  background: transparent !important;
+  color: var(--float-fg-soft) !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+.mainmenu_Menu > div > div > div:last-child, .cTzdmBsj0u8- > div > div > div:last-child,
+.mainmenu_Menu > div > div > div:last-child *, .cTzdmBsj0u8- > div > div > div:last-child * {
+  margin-left: 12px;
+  font-size: 15px;
+  font-weight: 650;
+  color: inherit !important;
+}
+
+.mainmenu_Menu > div > div > div:last-child *, .cTzdmBsj0u8- > div > div > div:last-child * {
+  margin-left: 0;
+}
+
+.mainmenu_Menu > div > div > div:nth-last-child(2), .cTzdmBsj0u8- > div > div > div:nth-last-child(2),
+.mainmenu_Menu > div > div > div:nth-last-child(2) svg, .cTzdmBsj0u8- > div > div > div:nth-last-child(2) svg {
+  width: 18px;
+  height: 18px;
+  color: inherit !important;
+  fill: currentColor;
+}
+
+/* Current page: faint fill. The blue edge dot is the extra first child. */
+.mainmenu_Menu > div > div:has(> div:nth-child(3)), .cTzdmBsj0u8- > div > div:has(> div:nth-child(3)) {
+  background: var(--float-active) !important;
+  color: var(--float-fg) !important;
+}
+
+.mainmenu_Menu > div > div:has(> div:nth-child(3)) > div:first-child, .cTzdmBsj0u8- > div > div:has(> div:nth-child(3)) > div:first-child {
+  display: none !important;
+}
+
+/* Focused: white, including the current page's item (whose faint-fill rule above is more specific, so it is
+   listed again here). */
+.mainmenu_Menu > div > div.gpfocus, .cTzdmBsj0u8- > div > div.gpfocus,
+.mainmenu_Menu > div > div:focus, .cTzdmBsj0u8- > div > div:focus,
+.mainmenu_Menu > div > div.gpfocus:has(> div:nth-child(3)), .cTzdmBsj0u8- > div > div.gpfocus:has(> div:nth-child(3)),
+.mainmenu_Menu > div > div:focus:has(> div:nth-child(3)), .cTzdmBsj0u8- > div > div:focus:has(> div:nth-child(3)) {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+.mainmenu_Menu > div:last-child, .cTzdmBsj0u8- > div:last-child {
+  box-shadow: none;
+}
+
+/* ---------- With a game running: the running game's item, and the panel of game actions beside the menu ---------- */
+
+.mainmenu_Menu > .mainmenu_RunnningAppSeparator, .cTzdmBsj0u8- > .d0o5myY7dEI- {
+  height: 1px !important;
+  margin: 6px 14px !important;
+  background: var(--float-hairline) !important;
+  box-shadow: none !important;
+}
+
+/* The menu takes the panel's full height while it's open beside it. Its items, centred either way, don't move. */
+.mainmenu_Container:has(._xfZ18oWU_ScrollMask._xfZ18oWU_Visible) .mainmenu_Menu, .vmUN9Pgmwks-:has(._5aJxP5wMWhs-._8eea1CbdLuQ-) .cTzdmBsj0u8- {
+  margin-block: 48px !important;
+  height: calc(100% - 96px) !important;
+}
+
+/* The panel floats as two cards next to the menu card: the action list, and the selected action's content. */
+._xfZ18oWU_ScrollMask, ._5aJxP5wMWhs- {
+  background: transparent !important;
+  margin: 48px 10px 48px 10px !important;
+  height: calc(100% - 96px) !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* With the menu collapsed to its icons, Steam sizes the panels to the rest of the screen: 100vw minus its 44px strip.
+   Float's strip is wider (60px, 10px in from the edge) and the panels have 10px margins, so they ran 46px past the
+   right edge. */
+._xfZ18oWU_ScrollMask._xfZ18oWU_Collapsible, ._5aJxP5wMWhs-.vGke91NhUCY- {
+  flex: 0 0 calc(100vw - 90px) !important;
+}
+
+/* While the on-screen keyboard is up (typing a note, say), Steam shortens these panels to end above it. The keyboard
+   is drawn in Steam's main window, under this one, so a full-height panel would hide it. They end 10px above Float's
+   keyboard, which is 258px tall (Steam's own is 239px, and leaves a slightly larger gap), plus Steam's extra 24px row
+   when an input method (IME) is in use. */
+._xfZ18oWU_ScrollMask._xfZ18oWU_KeyBoardVisible, ._5aJxP5wMWhs-._2-a9iwdUQ-w- {
+  height: calc(100% - 48px - 258px - 10px) !important;
+}
+
+._xfZ18oWU_ScrollMask._xfZ18oWU_KeyBoardVisible._xfZ18oWU_KeyBoardUsesIME, ._5aJxP5wMWhs-._2-a9iwdUQ-w-.oFApj83Jo-8- {
+  height: calc(100% - 48px - 258px - 24px - 10px) !important;
+}
+
+._xfZ18oWU_AppRunningControls, .I2XeLpihqu0- {
+  gap: 10px;
+}
+
+._xfZ18oWU_NavigationColumn, .RdBSsYl-aoM-,
+._xfZ18oWU_AppColumn, .phRmOfd9fks- {
+  border-radius: var(--float-radius-card);
+  background: var(--float-glass-card) !important;
+  box-shadow: inset 0 0 0 1px var(--float-stroke);
+  overflow: hidden;
+}
+
+._xfZ18oWU_NavigationColumn::before, .RdBSsYl-aoM-::before {
+  display: none !important;
+}
+
+._xfZ18oWU_NavigationColumn, .RdBSsYl-aoM- {
+  border: none !important;
+}
+
+._xfZ18oWU_NavigationColumn._xfZ18oWU_Collapsible._xfZ18oWU_ControllerColumnFocused, .RdBSsYl-aoM-.vGke91NhUCY-.XApx6HvId-k- {
+  box-shadow: none;
+}
+
+img._xfZ18oWU_CurrentGameLogo, img._4PE5OS2tbGk- {
+  width: 220px !important;
+  height: 64px !important;
+  margin: 8px 20px 14px !important;
+}
+
+/* The game's column (its logo and up to eight actions) is centred in its card. On a short screen, at a larger
+   interface scale, it's taller than the card, and centring pushed the last action, Exit game, past the card's bottom.
+   It scrolls instead, centred while it fits; below 600px of height the logo and actions are also a little smaller,
+   which fits all eight at the default scale. */
+._xfZ18oWU_NavigationColumn, .RdBSsYl-aoM- {
+  justify-content: safe center !important;
+  overflow: hidden auto !important;
+  /* Room above the first item and below the last when it scrolls, so a focused one stops short of the card's edge by
+     as much as it does at the sides (the 8px inset of the items' box). */
+  padding-block: 8px;
+  scroll-padding-block: 8px;
+}
+
+@media (max-height: 600px) {
+  img._xfZ18oWU_CurrentGameLogo, img._4PE5OS2tbGk- {
+    height: 52px !important;
+    margin: 6px 20px 10px !important;
+  }
+
+  ._xfZ18oWU_NavigationBox ._xfZ18oWU_NavigationMenuItem, .OHlciJW1nQQ- .IPKWJkwOuVw- {
+    height: 36px !important;
+  }
+}
+
+._xfZ18oWU_NavigationBox, .OHlciJW1nQQ- {
+  padding: 0 8px;
+}
+
+._xfZ18oWU_NavigationMenuItem, .IPKWJkwOuVw- {
+  display: flex;
+  align-items: center;
+  height: 40px !important;
+  margin: 2px 0 !important;
+  padding: 0 14px !important;
+  border-radius: 12px;
+  background: transparent !important;
+  color: var(--float-fg-soft) !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  transform: none !important;
+  mix-blend-mode: normal !important;
+  animation: none !important;
+}
+
+._xfZ18oWU_NavigationMenuItem ._xfZ18oWU_ActiveDot, .IPKWJkwOuVw- .Ulsx99PMD-Q- {
+  display: none !important;
+}
+
+._xfZ18oWU_NavigationMenuItem._xfZ18oWU_Active, .IPKWJkwOuVw-.bCx-VmWQX-8- {
+  background: var(--float-active) !important;
+  color: var(--float-fg) !important;
+}
+
+._xfZ18oWU_NavigationMenuItem.gpfocus, .IPKWJkwOuVw-.gpfocus,
+._xfZ18oWU_NavigationMenuItem._xfZ18oWU_Active.gpfocus, .IPKWJkwOuVw-.bCx-VmWQX-8-.gpfocus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+._xfZ18oWU_NavigationMenuItem._xfZ18oWU_Disabled, .IPKWJkwOuVw-.RZzG8v9ESLw- {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+._xfZ18oWU_NavigationMenuItemSeparator, .S6BCirrnYl4- {
+  margin: 6px 14px !important;
+  background: var(--float-hairline) !important;
+}
+
+/* Over a running game nothing blurs what is behind these windows, so the cards go nearly opaque to stay legible. */
+.mainmenu_Menu:has(> .mainmenu_RunnningAppSeparator), .cTzdmBsj0u8-:has(> .d0o5myY7dEI-),
+._xfZ18oWU_NavigationColumn, .RdBSsYl-aoM-,
+._xfZ18oWU_AppColumn, .phRmOfd9fks- {
+  background: rgba(20, 20, 24, 0.94) !important;
+}
+
+/* Moving into the game panels collapses Steam's menu to its icons: the card narrows to an icon strip with it.
+   It follows both where focus is and Steam's mainmenu_Collapsed, which Steam keeps while the menu is closed and
+   reopened, before focus comes back (its labels stay hidden then). CSS Loader rewrites that name to one this Steam
+   doesn't use, so it's also matched by part of the class Steam uses.
+   Icons keep one fixed left offset in both states, chosen so they sit centred in the strip, and the labels just fade:
+   nothing moves sideways while the card narrows or widens. */
+.mainmenu_Menu, .cTzdmBsj0u8- {
+  transition: width 300ms ease !important;
+}
+
+.mainmenu_Menu > div > div, .cTzdmBsj0u8- > div > div {
+  padding-left: 13px !important;
+  overflow: hidden;
+}
+
+.mainmenu_Menu > div > div > div:last-child, .cTzdmBsj0u8- > div > div > div:last-child {
+  white-space: nowrap;
+  transition: opacity 150ms ease 120ms;
+}
+
+#MainNavMenuContainer:has(._xfZ18oWU_AppRunningControls.gpfocuswithin) .mainmenu_Menu, #MainNavMenuContainer:has(.I2XeLpihqu0-.gpfocuswithin) .cTzdmBsj0u8-,
+.mainmenu_Menu.mainmenu_Collapsed, .cTzdmBsj0u8-._1dYGeZbWvl8-,
+.mainmenu_Menu[class*="3I23qeyanGptsMyU2bKr8w"], .cTzdmBsj0u8-[class*="3I23qeyanGptsMyU2bKr8w"] {
+  width: 60px !important;
+}
+
+#MainNavMenuContainer:has(._xfZ18oWU_AppRunningControls.gpfocuswithin) .mainmenu_Menu > *, #MainNavMenuContainer:has(.I2XeLpihqu0-.gpfocuswithin) .cTzdmBsj0u8- > *,
+.mainmenu_Menu.mainmenu_Collapsed > *, .cTzdmBsj0u8-._1dYGeZbWvl8- > *,
+.mainmenu_Menu[class*="3I23qeyanGptsMyU2bKr8w"] > *, .cTzdmBsj0u8-[class*="3I23qeyanGptsMyU2bKr8w"] > * {
+  transform: none !important;
+}
+
+#MainNavMenuContainer:has(._xfZ18oWU_AppRunningControls.gpfocuswithin) .mainmenu_Menu > div > div > div:last-child, #MainNavMenuContainer:has(.I2XeLpihqu0-.gpfocuswithin) .cTzdmBsj0u8- > div > div > div:last-child,
+.mainmenu_Menu.mainmenu_Collapsed > div > div > div:last-child, .cTzdmBsj0u8-._1dYGeZbWvl8- > div > div > div:last-child,
+.mainmenu_Menu[class*="3I23qeyanGptsMyU2bKr8w"] > div > div > div:last-child, .cTzdmBsj0u8-[class*="3I23qeyanGptsMyU2bKr8w"] > div > div > div:last-child {
+  opacity: 0 !important;
+  transform: none !important;
+  transition: opacity 100ms ease;
+}
+
+/* The running game's entry: its icon at the same size as the others, so it centres in the strip too. Its image
+   frame is larger than the image and filled with Steam's navy; match it to the image. */
+.mainmenu_Menu > div > div > div:nth-last-child(2) > .libraryassetimage_Container, .cTzdmBsj0u8- > div > div > div:nth-last-child(2) > .pkvzFzigwfA- {
+  width: 18px !important;
+  height: 18px !important;
+  background: transparent !important;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mainmenu_Menu > div > div > div:nth-last-child(2) img, .cTzdmBsj0u8- > div > div > div:nth-last-child(2) img,
+.mainmenu_Menu > div > div > div:nth-last-child(2) .mainmenu_RunningAppIcon, .cTzdmBsj0u8- > div > div > div:nth-last-child(2) .C-IzHDNanCc- {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 4px;
+}
+
+/* Separator under it: Steam gives it a fixed width; span the card instead, inset like the items' content. */
+.mainmenu_Menu > .mainmenu_RunnningAppSeparator, .cTzdmBsj0u8- > .d0o5myY7dEI- {
+  width: auto !important;
+  margin: 6px 13px !important;
+}
+
+/* ---------- Notes (a panel of the game menu) ---------- */
+
+/* Notes is built from Steam's settings layout (a page list and a content column), which Float styles in the main
+   window only (sp.css); this window gets the same look here. The list and editor sit straight on the panel's card. */
+._kVI5IYSD_NotesPagedSettings, .-XvFTdkdiiE-,
+._kVI5IYSD_NotesPagedSettings .gamepadpagedsettings_PagedSettingDialog_ContentColumn, .-XvFTdkdiiE- .wX5zd8908TY- {
+  background: transparent !important;
+}
+
+._kVI5IYSD_NotesPagedSettings .gamepadpagedsettings_PagedSettingsDialog_PageListColumn, .-XvFTdkdiiE- .bJnp2JbJE5I- {
+  padding-top: 10px;
+  background: transparent !important;
+  box-shadow: inset -1px 0 0 var(--float-hairline);
+}
+
+._kVI5IYSD_NotesPagedSettings .gamepadpagedsettings_PagedSettingsDialog_PageList, .-XvFTdkdiiE- .tDi3vkWVNT8- {
+  padding: 0 0 8px !important;
+}
+
+._kVI5IYSD_NotesPagedSettings .gamepadpagedsettings_PagedSettingsDialog_PageListItem, .-XvFTdkdiiE- ._2z011FprYp4- {
+  margin: 1px 10px;
+  padding: 9px 12px !important;
+  /* Steam marks the open note with a blue gradient and edge; the fill below marks it instead. */
+  border: none !important;
+  border-radius: 10px;
+  background: transparent !important;
+  color: var(--float-fg-soft) !important;
+  transform: none !important;
+}
+
+._kVI5IYSD_NotesPagedSettings .gamepadpagedsettings_PageListItem_Title_, .-XvFTdkdiiE- ._2Dsdn0Fwg7g- {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+  color: inherit !important;
+}
+
+._kVI5IYSD_NotesPagedSettings .gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active, .-XvFTdkdiiE- ._2z011FprYp4-.KlMMMvJKCns- {
+  background: var(--float-active) !important;
+  color: var(--float-fg) !important;
+}
+
+._kVI5IYSD_NotesPagedSettings .gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus, .-XvFTdkdiiE- ._2z011FprYp4-.gpfocus,
+._kVI5IYSD_NotesPagedSettings .gamepadpagedsettings_PagedSettingsDialog_PageListItem:focus, .-XvFTdkdiiE- ._2z011FprYp4-:focus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+._kVI5IYSD_NotesPagedSettings ._kVI5IYSD_NewNoteButton, .-XvFTdkdiiE- .bWixMx68CWM- {
+  width: calc(100% - 20px) !important;
+  margin: 0 10px 10px !important;
+}
+
+._kVI5IYSD_NotesPagedSettings .gamepadpagedsettings_PagedSettingDialog_ContentColumn .DialogContent, .-XvFTdkdiiE- .wX5zd8908TY- .DialogContent {
+  padding: 10px !important;
+}
+
+/* The editor: a soft box instead of Steam's near-black one, with a white ring on its border while it has focus. */
+._kVI5IYSD_NoteEditorArea, .Zb5eJWEsiSs- {
+  margin: 0 !important;
+  min-height: 100% !important;
+}
+
+._kVI5IYSD_EditorInput, .kkukKS4eyUo- {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: inset 0 0 0 1px var(--float-hairline) !important;
+}
+
+._kVI5IYSD_EditorInput.gpfocus, .kkukKS4eyUo-.gpfocus {
+  box-shadow: inset 0 0 0 2px var(--float-focus) !important;
+}
+
+._kVI5IYSD_EditorInput .ProseMirror, .kkukKS4eyUo- .ProseMirror {
+  padding: 16px 18px !important;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--float-fg) !important;
+  caret-color: var(--float-fg);
+}
+
+._kVI5IYSD_EditorInput .ProseMirror p, .kkukKS4eyUo- .ProseMirror p {
+  margin: 0 0 8px !important;
+}
+
+/* Steam's shared focus ring would draw a second, square outline just outside the editor's. */
+._xfZ18oWU_OverlayNotes .focusring_FocusRing, ._xfZ18oWU_OverlayNotes .bXqaBMkoZYQ- {
+  display: none !important;
+}
+
+/* ---------- Game Recording (a panel of the game menu) ---------- */
+
+/* Steam lays this page out as one narrow column at the panel's left edge. With recording on, the shortcuts sit in the
+   middle of the panel here, each with its button combination first and what it does beside it, and the buttons in a
+   row at the bottom. The page's children, in order: three shortcuts and the buttons, with separators between them. */
+._rlFxjFkH_RecordingPage:has(> ._rlFxjFkH_RecordingButtonContainer), .R0G9MDBzyPI-:has(> ._9ChLX6qJ4jg-) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto auto 1fr auto;
+  width: auto !important;
+  min-height: 100%;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 24px 28px 28px !important;
+}
+
+._rlFxjFkH_RecordingPage:has(> ._rlFxjFkH_RecordingButtonContainer) > ._rlFxjFkH_Separator, .R0G9MDBzyPI-:has(> ._9ChLX6qJ4jg-) > .v5aXar-Jig0- {
+  display: none !important;
+}
+
+._rlFxjFkH_RecordingPage:has(> ._rlFxjFkH_RecordingButtonContainer) > ._rlFxjFkH_ExplainerContainer, .R0G9MDBzyPI-:has(> ._9ChLX6qJ4jg-) > .OnSF-EFxWjw- {
+  display: flex !important;
+  align-items: center;
+  gap: 18px;
+  justify-self: center;
+  width: min(520px, 100%);
+  height: auto !important;
+  margin: 0 !important;
+  padding: 12px 0 !important;
+  box-shadow: inset 0 -1px 0 var(--float-hairline);
+}
+
+._rlFxjFkH_RecordingPage:has(> ._rlFxjFkH_RecordingButtonContainer) > ._rlFxjFkH_ExplainerContainer:nth-child(1), .R0G9MDBzyPI-:has(> ._9ChLX6qJ4jg-) > .OnSF-EFxWjw-:nth-child(1) {
+  grid-row: 2;
+}
+
+._rlFxjFkH_RecordingPage:has(> ._rlFxjFkH_RecordingButtonContainer) > ._rlFxjFkH_ExplainerContainer:nth-child(3), .R0G9MDBzyPI-:has(> ._9ChLX6qJ4jg-) > .OnSF-EFxWjw-:nth-child(3) {
+  grid-row: 3;
+}
+
+._rlFxjFkH_RecordingPage:has(> ._rlFxjFkH_RecordingButtonContainer) > ._rlFxjFkH_ExplainerContainer:nth-child(7), .R0G9MDBzyPI-:has(> ._9ChLX6qJ4jg-) > .OnSF-EFxWjw-:nth-child(7) {
+  grid-row: 4;
+  box-shadow: none;
+}
+
+/* The combination comes first, right-aligned in a fixed column so the descriptions line up. */
+._rlFxjFkH_RecordingPage:has(> ._rlFxjFkH_RecordingButtonContainer) > ._rlFxjFkH_ExplainerContainer ._zjA7UbA1_LargeChordRow, .R0G9MDBzyPI-:has(> ._9ChLX6qJ4jg-) > .OnSF-EFxWjw- .Wiz-i55HhCg- {
+  order: -1;
+  flex: 0 0 150px;
+  justify-content: flex-end !important;
+  width: auto !important;
+}
+
+._rlFxjFkH_RecordingPage:has(> ._rlFxjFkH_RecordingButtonContainer) > ._rlFxjFkH_ExplainerContainer ._rlFxjFkH_ExplainerText, .R0G9MDBzyPI-:has(> ._9ChLX6qJ4jg-) > .OnSF-EFxWjw- .JpW6eon-UxE- {
+  flex: 1;
+  height: auto !important;
+  margin: 0 !important;
+  font-size: 14px !important;
+  text-align: left !important;
+  color: var(--float-fg-soft) !important;
+}
+
+._rlFxjFkH_RecordingPage:has(> ._rlFxjFkH_RecordingButtonContainer) > ._rlFxjFkH_RecordingButtonContainer, .R0G9MDBzyPI-:has(> ._9ChLX6qJ4jg-) > ._9ChLX6qJ4jg- {
+  grid-row: 6;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center;
+  gap: 12px;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+._rlFxjFkH_RecordingPage:has(> ._rlFxjFkH_RecordingButtonContainer) > ._rlFxjFkH_RecordingButtonContainer > button, .R0G9MDBzyPI-:has(> ._9ChLX6qJ4jg-) > ._9ChLX6qJ4jg- > button {
+  flex: 0 1 220px;
+  width: auto !important;
+  margin: 0 !important;
+}
+
+/* With recording off, the page is a line of text and a Recording Settings button: both centred in the panel. */
+._rlFxjFkH_RecordingPage:not(:has(> ._rlFxjFkH_RecordingButtonContainer)), .R0G9MDBzyPI-:not(:has(> ._9ChLX6qJ4jg-)) {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: auto !important;
+  min-height: 100%;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 28px !important;
+}
+
+._rlFxjFkH_RecordingPage:not(:has(> ._rlFxjFkH_RecordingButtonContainer)) > ._rlFxjFkH_ExplainerContainer, .R0G9MDBzyPI-:not(:has(> ._9ChLX6qJ4jg-)) > .OnSF-EFxWjw- {
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  text-align: center !important;
+  color: var(--float-fg-soft) !important;
+}
+
+._rlFxjFkH_RecordingPage:not(:has(> ._rlFxjFkH_RecordingButtonContainer)) ._rlFxjFkH_Separator, .R0G9MDBzyPI-:not(:has(> ._9ChLX6qJ4jg-)) .v5aXar-Jig0- {
+  display: none !important;
+}
+
+._rlFxjFkH_RecordingPage:not(:has(> ._rlFxjFkH_RecordingButtonContainer)) > button, .R0G9MDBzyPI-:not(:has(> ._9ChLX6qJ4jg-)) > button {
+  order: 1;
+  width: 220px !important;
+  margin: 0 !important;
+}

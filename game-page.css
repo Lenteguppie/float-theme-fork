@@ -1,0 +1,520 @@
+/* Float, "Game page" option (on by default): the art fills the screen, the play row floats at the bottom, and the
+   sections below it match the rest of the theme. Turned off, the page keeps Steam's own layout; its tabs, fonts and
+   the status pill still come from the rest of Float. */
+
+/* ---------- Game page: art fills the screen, play row floats at the bottom ---------- */
+
+:root {
+  --float-play-row: 58px;
+  --float-footer-space: 72px;
+}
+
+.BasicUI .sharedappdetailsheader_TopCapsule, .BasicUI .i9KcRmbfbvg- {
+  height: calc(100vh - var(--float-play-row) - var(--float-footer-space)) !important;
+}
+
+.sharedappdetailsheader_HeaderBackgroundImage, .rzNYjeGJ-u8- {
+  height: 100vh;
+}
+
+.sharedappdetailsheader_HeaderBackgroundImage::after, .rzNYjeGJ-u8-::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 14, 16, 0) 45%,
+    rgba(14, 14, 16, 0.55) 72%,
+    rgba(14, 14, 16, 0.92) 100%
+  );
+  pointer-events: none;
+}
+
+.sharedappdetailsheader_TopGradient, .xfGCvZ43jJQ-,
+.sharedappdetailsheader_ImgBlur, .EqH7klwhYE0-,
+.sharedappdetailsheader_ImgBlurBackdrop, .ArI6ZTmOyrU- {
+  display: none !important;
+}
+
+.basicappdetailssectionstyler_PlaySection, .XzQVNZx-stM-,
+.sharedappdetailsheader_TitleSection, .jwmOqyEZJ3c-,
+.appdetailsoverview_Backdrop, .Qk5VHyLKkwI-,
+.appdetailsoverview_BackdropGlass, .PbWfCuawz0Q- {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+.basicappdetailssectionstyler_PlaySection, .XzQVNZx-stM- {
+  padding-top: 8px !important;
+  padding-bottom: calc(8px + var(--float-footer-space)) !important;
+}
+
+/* The details panel: clear behind the play row, solid base under the scrolled content */
+.basicappdetailssectionstyler_AppDetailsRoot, .FxbXgQP6ze4- {
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--float-play-row) + var(--float-footer-space)),
+    var(--float-base) calc(var(--float-play-row) + var(--float-footer-space) + 80px)
+  ) !important;
+}
+
+.appdetails_ScrollContainer, .shMQ9aPAAXY- {
+  background: var(--float-base) !important;
+}
+
+.basicappdetailssectionstyler_AppActionButton, ._6zRTHazBDxM- {
+  min-width: 0 !important;
+}
+
+/* Play button: glass pill, white when focused. Steam's focus shine is a square-cornered ::after frame. */
+.appactionbutton_ButtonChild::before, .ucMtLnTJ6s4-::before,
+.appactionbutton_ButtonChild::after, .ucMtLnTJ6s4-::after,
+.appdetailsplaysection_ButtonChild::after, .siSYy2HF6x4-::after {
+  display: none !important;
+}
+
+.appactionbutton_PlayButtonContainer, .-hiWGIFEsJs- {
+  background: transparent !important;
+  border-radius: 999px !important;
+  height: auto !important;
+}
+
+.appactionbutton_PlayButton.appactionbutton_ButtonChild, .KdVXoRuMVqo-.ucMtLnTJ6s4- {
+  min-width: 0 !important;
+  width: auto !important;
+  height: 42px !important;
+  padding: 0 26px 0 20px !important;
+  gap: 2px;
+  border-radius: 999px !important;
+  background: var(--float-glass-pill) !important;
+  backdrop-filter: blur(var(--float-blur));
+  box-shadow: inset 0 0 0 1px var(--float-stroke) !important;
+  color: var(--float-fg) !important;
+  animation: none !important;
+}
+
+.appactionbutton_PlayButton.appactionbutton_ButtonChild svg, .KdVXoRuMVqo-.ucMtLnTJ6s4- svg {
+  width: 18px;
+  height: 18px;
+}
+
+.appactionbutton_PlayButton .appactionbutton_ButtonText, .KdVXoRuMVqo- .YlC8r-Sh-6g-,
+.appactionbutton_PlayButton svg, .KdVXoRuMVqo- svg {
+  color: inherit !important;
+  fill: currentColor;
+}
+
+.appactionbutton_PlayButton .appactionbutton_ButtonText, .KdVXoRuMVqo- .YlC8r-Sh-6g- {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+}
+
+.BasicUI .appactionbutton_PlayButtonContainer .appactionbutton_ButtonChild.Focusable:focus, .BasicUI .-hiWGIFEsJs- .ucMtLnTJ6s4-.Focusable:focus,
+.appactionbutton_PlayButton.appactionbutton_ButtonChild.gpfocus, .KdVXoRuMVqo-.ucMtLnTJ6s4-.gpfocus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+  box-shadow: var(--float-shadow-lift) !important;
+}
+
+/* While the game runs: Resume, with a round "close game" button beside it (like the controller and manage
+   buttons). Focused it turns white; the forced-quit variant turns red. */
+.appactionbutton_PlayButtonContainer:has(.appactionbutton_ShutdownAppButton), .-hiWGIFEsJs-:has(.NqRpsQEXuPQ-) {
+  gap: 8px;
+  align-items: center;
+}
+
+.appactionbutton_ShutdownAppButton, .NqRpsQEXuPQ- {
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px;
+  border-radius: 999px !important;
+  background: var(--float-glass-pill) !important;
+  backdrop-filter: blur(var(--float-blur));
+  box-shadow: inset 0 0 0 1px var(--float-stroke) !important;
+  color: var(--float-fg) !important;
+}
+
+.BasicUI .appactionbutton_ShutdownAppButton svg, .BasicUI .NqRpsQEXuPQ- svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+.appactionbutton_ShutdownAppButton svg circle, .NqRpsQEXuPQ- svg circle,
+.appactionbutton_ShutdownAppButton svg polyline, .NqRpsQEXuPQ- svg polyline {
+  stroke: currentColor !important;
+}
+
+.appactionbutton_ShutdownAppButton.gpfocus, .NqRpsQEXuPQ-.gpfocus,
+.appactionbutton_ShutdownAppButton:focus, .NqRpsQEXuPQ-:focus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+  box-shadow: var(--float-shadow-lift) !important;
+}
+
+.appactionbutton_ShutdownAppButton.gpfocus.appactionbutton_ForceShutdownButton, .NqRpsQEXuPQ-.gpfocus.hgYC-yH-53U- {
+  background: #ff453a !important;
+  color: #ffffff !important;
+}
+
+/* When another computer can stream the game, Steam adds a "play from" arrow after the button. They share one glass
+   pill (with "close game" between them while the game runs), and the white moves between them inside it. */
+.appactionbutton_PlayButtonContainer.appactionbutton_ShowingStreaming, .-hiWGIFEsJs-._9gONNZuvStI- {
+  box-sizing: border-box;
+  align-items: center;
+  gap: 2px;
+  height: 42px !important;
+  padding: 4px;
+  background: var(--float-glass-pill) !important;
+  backdrop-filter: blur(var(--float-blur));
+  box-shadow: inset 0 0 0 1px var(--float-stroke);
+}
+
+.appactionbutton_ShowingStreaming .appactionbutton_PlayButton.appactionbutton_ButtonChild, ._9gONNZuvStI- .KdVXoRuMVqo-.ucMtLnTJ6s4- {
+  height: 34px !important;
+  padding: 0 18px 0 16px !important;
+}
+
+.appactionbutton_ShowingStreaming .appactionbutton_StreamingSelector.appactionbutton_ButtonChild, ._9gONNZuvStI- .HAmKIz4fv-I-.ucMtLnTJ6s4-,
+.appactionbutton_ShowingStreaming .appactionbutton_ShutdownAppButton, ._9gONNZuvStI- .NqRpsQEXuPQ- {
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  min-width: 0 !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  color: var(--float-fg) !important;
+  animation: none !important;
+}
+
+.appactionbutton_ShowingStreaming .appactionbutton_PlayButton.appactionbutton_ButtonChild:not(.gpfocus):not(:focus), ._9gONNZuvStI- .KdVXoRuMVqo-.ucMtLnTJ6s4-:not(.gpfocus):not(:focus),
+.appactionbutton_ShowingStreaming .appactionbutton_StreamingSelector.appactionbutton_ButtonChild:not(.gpfocus):not(:focus), ._9gONNZuvStI- .HAmKIz4fv-I-.ucMtLnTJ6s4-:not(.gpfocus):not(:focus),
+.appactionbutton_ShowingStreaming .appactionbutton_ShutdownAppButton:not(.gpfocus):not(:focus), ._9gONNZuvStI- .NqRpsQEXuPQ-:not(.gpfocus):not(:focus) {
+  background: transparent !important;
+  backdrop-filter: none;
+  box-shadow: none !important;
+}
+
+.appactionbutton_ShowingStreaming .appactionbutton_StreamingSelector.appactionbutton_ButtonChild.gpfocus, ._9gONNZuvStI- .HAmKIz4fv-I-.ucMtLnTJ6s4-.gpfocus,
+.appactionbutton_ShowingStreaming .appactionbutton_StreamingSelector.appactionbutton_ButtonChild:focus, ._9gONNZuvStI- .HAmKIz4fv-I-.ucMtLnTJ6s4-:focus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+  box-shadow: var(--float-shadow-lift) !important;
+}
+
+.appactionbutton_ShowingStreaming .appactionbutton_ShutdownAppButton.gpfocus, ._9gONNZuvStI- .NqRpsQEXuPQ-.gpfocus,
+.appactionbutton_ShowingStreaming .appactionbutton_ShutdownAppButton:focus, ._9gONNZuvStI- .NqRpsQEXuPQ-:focus {
+  color: var(--float-focus-fg) !important;
+}
+
+.appactionbutton_StreamingSelector.appactionbutton_ButtonChild svg, .HAmKIz4fv-I-.ucMtLnTJ6s4- svg {
+  flex: none;
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+}
+
+/* At rest, so the two icons don't read as one: the arrow sits back, and a faint short line marks off each action. The
+   lines go as soon as something in the pill is focused. */
+.appactionbutton_ShowingStreaming .appactionbutton_StreamingSelector.appactionbutton_ButtonChild:not(.gpfocus):not(:focus), ._9gONNZuvStI- .HAmKIz4fv-I-.ucMtLnTJ6s4-:not(.gpfocus):not(:focus) {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.appactionbutton_ShowingStreaming .appactionbutton_ShutdownAppButton, ._9gONNZuvStI- .NqRpsQEXuPQ- {
+  position: relative;
+}
+
+.appactionbutton_PlayButtonContainer.appactionbutton_ShowingStreaming::after, .-hiWGIFEsJs-._9gONNZuvStI-::after,
+.appactionbutton_ShowingStreaming .appactionbutton_ShutdownAppButton::before, ._9gONNZuvStI- .NqRpsQEXuPQ-::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 1px;
+  height: 14px;
+  margin-top: -7px;
+  background: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  transition: opacity 0.15s ease-out;
+}
+
+.appactionbutton_PlayButtonContainer.appactionbutton_ShowingStreaming::after, .-hiWGIFEsJs-._9gONNZuvStI-::after {
+  right: 41px;
+}
+
+.appactionbutton_PlayButtonContainer.appactionbutton_ShowingStreaming:has(.appactionbutton_ShutdownAppButton)::after, .-hiWGIFEsJs-._9gONNZuvStI-:has(.NqRpsQEXuPQ-)::after {
+  right: 38.5px;
+}
+
+.appactionbutton_ShowingStreaming .appactionbutton_ShutdownAppButton::before, ._9gONNZuvStI- .NqRpsQEXuPQ-::before {
+  left: -4px;
+}
+
+.appactionbutton_PlayButtonContainer.appactionbutton_ShowingStreaming:has(.gpfocus, :focus)::after, .-hiWGIFEsJs-._9gONNZuvStI-:has(.gpfocus, :focus)::after,
+.appactionbutton_ShowingStreaming:has(.gpfocus, :focus) .appactionbutton_ShutdownAppButton::before, ._9gONNZuvStI-:has(.gpfocus, :focus) .NqRpsQEXuPQ-::before {
+  opacity: 0;
+}
+
+/* Steam's first-time "play remotely" tip hangs off the arrow, placed for a wider button further right: keep its pulse
+   centred on the arrow, and its text starting at the button's left edge instead of off the screen. */
+.appactionbutton_StreamingSelector .appactionbutton_StreamingCallout, .HAmKIz4fv-I- ._9UBiZVasje4- {
+  right: 2px;
+}
+
+.appactionbutton_StreamingSelector .appactionbutton_StreamingCalloutMessageContainer, .HAmKIz4fv-I- .bFIBlG0sZlA- {
+  left: -108px;
+  color: var(--float-fg);
+}
+
+/* Last played / play time */
+.appdetailsplaysection_PlayBarLabel, .uTs6uvkNsJc- {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--float-fg-dim) !important;
+}
+
+.appdetailsplaysection_PlayBarDetailLabel, ._2a1N51LfkC0- {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+/* Steam Cloud status. Steam draws it as a row under the play section, whose bottom Float keeps clear for the hint pill,
+   which puts the row just off the screen. It's lifted (keeping its place in the flow) into that clear space, on one line
+   under the Play button: it stays below the play row, where focus expects it, since Steam makes it selectable when
+   there's a problem with the sync. The icon sits just inside the Play button's left edge (the play section's padding,
+   plus 7px, as the button's end is rounded and its true edge would look too far out), and the focus fill reaches past it. */
+.appdetailsplaysection_CloudStatusRow, ._705czaYU-Ik- {
+  position: relative;
+  top: calc(-1 * (var(--float-footer-space) + 2px));
+  width: fit-content;
+  margin-left: calc(2.8vw - 2px);
+  padding: 0 8px !important;
+  border: none !important;
+  border-radius: 10px;
+  background: transparent !important;
+  justify-content: flex-start !important;
+  align-items: center;
+  gap: 6px;
+  color: var(--float-fg);
+}
+
+.appdetailsplaysection_CloudStatusRow::before, ._705czaYU-Ik-::before,
+.appdetailsplaysection_CloudStatusRow::after, ._705czaYU-Ik-::after {
+  display: none !important;
+}
+
+.appdetailsplaysection_CloudStatusLabel, ._3mmwkeZuHuQ- {
+  margin: 0 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  line-height: 22px;
+  text-align: left;
+  text-transform: none !important;
+  color: var(--float-fg-dim) !important;
+}
+
+.appdetailsplaysection_CloudStatusLabel > span, ._3mmwkeZuHuQ- > span {
+  font-weight: 700;
+  color: var(--float-fg);
+}
+
+.appdetailsplaysection_CloudStatusIcon, .P5EjdmRjmj0- {
+  display: flex;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.appdetailsplaysection_CloudStatusIcon svg, .P5EjdmRjmj0- svg {
+  width: 15px;
+  height: 15px;
+  margin: 0 !important;
+}
+
+.appdetailsplaysection_CloudStatusRow.gpfocus, ._705czaYU-Ik-.gpfocus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg);
+}
+
+.appdetailsplaysection_CloudStatusRow.gpfocus .appdetailsplaysection_CloudStatusLabel, ._705czaYU-Ik-.gpfocus ._3mmwkeZuHuQ-,
+.appdetailsplaysection_CloudStatusRow.gpfocus .appdetailsplaysection_CloudStatusLabel > span, ._705czaYU-Ik-.gpfocus ._3mmwkeZuHuQ- > span {
+  color: var(--float-focus-fg) !important;
+}
+
+/* The splash while a game launches fills the screen in Steam's layout, where the play row isn't in its way. Here it ends
+   above the row, so its status line doesn't land on the stats. That line is also the same status as the one Steam adds
+   beside the button, so that one goes while the splash is up. So do the stats: the button turns to "Cancel", whose width
+   varies by language, and they would slide aside with it. */
+.applaunchingdetails_Container, .TMbLxXO0hoY- {
+  height: calc(100vh - var(--float-play-row) - var(--float-footer-space));
+}
+
+.gamepadui_BasicHome:has(.applaunchingdetails_Container) .appdetailsplaysection_DetailsSection, .Atj4xeM5i3U-:has(.TMbLxXO0hoY-) .BkCP3Dor30Q- {
+  display: none;
+}
+
+.appdetailsplaysection_GameStatsSection, .DX26wbzR1iU- {
+  transition: opacity 0.2s ease-out;
+}
+
+.gamepadui_BasicHome:has(.applaunchingdetails_Container) .appdetailsplaysection_GameStatsSection, .Atj4xeM5i3U-:has(.TMbLxXO0hoY-) .DX26wbzR1iU- {
+  opacity: 0;
+  transition: none;
+}
+
+/* Round controller / manage buttons */
+.appdetailsplaysection_MenuButton, ._9bDYflwE-1c- {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 999px !important;
+  background: var(--float-glass-pill) !important;
+  backdrop-filter: blur(var(--float-blur));
+  box-shadow: inset 0 0 0 1px var(--float-stroke) !important;
+  color: var(--float-fg) !important;
+  animation: none !important;
+}
+
+.appdetailsplaysection_MenuButton svg, ._9bDYflwE-1c- svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.appdetailsplaysection_MenuButton.gpfocus, ._9bDYflwE-1c-.gpfocus,
+.appdetailsplaysection_MenuButton:focus, ._9bDYflwE-1c-:focus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+  box-shadow: var(--float-shadow-lift) !important;
+}
+
+.basicappdetailssectionstyler_AppButtons, .XsaXvMN2zqk- {
+  align-items: center;
+}
+
+/* ProtonDB badge (plugin) as a small glass pill */
+.protondb-decky-indicator {
+  border-radius: 999px !important;
+  background: var(--float-glass-pill) !important;
+  backdrop-filter: blur(var(--float-blur));
+  box-shadow: inset 0 0 0 1px var(--float-stroke) !important;
+  color: var(--float-fg) !important;
+}
+
+/* ---------- Game page below the play row ---------- */
+
+/* Once scrolled, the sticky tab row sits over the art; give it (and the strip above it, up to the screen
+   edge) a solid base that fades out downwards. */
+.basicappdetailssectionstyler_AppDetailsContainer .gamepadtabbedpage_TabHeaderRowWrapper::before, .hKFZHHtKR24- .k18sWxCDbgs-::before {
+  top: calc(-1 * var(--basicui-header-height, 40px)) !important;
+  background: linear-gradient(to bottom, var(--float-base) 0%, var(--float-base) 70%, rgba(14, 14, 16, 0) 100%) !important;
+  opacity: 1;
+}
+
+.BasicUI .appdetailssection_AppDetailsSectionContainer, .BasicUI .EbDIB4Z1fD4- {
+  border-radius: 16px !important;
+}
+
+.BasicUI .appdetailssection_AppDetailsSectionContainer.appdetailssection_RightColumnSection, .BasicUI .EbDIB4Z1fD4-.zWuReAvfrRg- {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.appactivityday_PartnerEvent, .mODD0iSWLEQ- {
+  border: none !important;
+  border-image: none !important;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+._b5AGtz9j_PartnerEventMediumImage_Container, .ZuNCnLlCLBQ-,
+._b5AGtz9j_PartnerEventMediumImage_Container:hover, .ZuNCnLlCLBQ-:hover {
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.appactivityday_PartnerEvent img, .mODD0iSWLEQ- img {
+  border-radius: 10px;
+}
+
+._b5AGtz9j_PartnerEventMediumImage_Title, ._6-wHo76az40- {
+  font-weight: 700 !important;
+  letter-spacing: -0.2px;
+  color: var(--float-fg) !important;
+}
+
+._b5AGtz9j_PartnerEventMediumImage_Summary, .wbXOK7LMIF8- {
+  color: var(--float-fg-dim) !important;
+}
+
+.appactivityday_AppActivityDate, .l03g-bF3byg- {
+  font-size: 13px !important;
+  font-weight: 700;
+  letter-spacing: 0 !important;
+  color: var(--float-fg-dim) !important;
+}
+
+.appdetailssectionheader_LabelText, .JGvla4ojsWc-,
+.appdetailssection_AppDetailsSection h2, .pPDrGEY0Zu4- h2 {
+  font-weight: 800 !important;
+  letter-spacing: -0.3px !important;
+}
+
+/* Post box */
+.BasicUI .posttextentry_PostTextEntry .posttextentry_PostTextEntryArea, .BasicUI .oFIS05jaupg- ._3hcvNUmPUSU- {
+  border-radius: 12px !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  font-style: normal;
+}
+
+.BasicUI .posttextentry_PostTextEntry .posttextentry_PostTextEntryArea:focus, .BasicUI .oFIS05jaupg- ._3hcvNUmPUSU-:focus {
+  background-color: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+.posttextentry_PostTextEntryArea::placeholder, ._3hcvNUmPUSU-::placeholder {
+  font-style: normal !important;
+}
+
+.BasicUI .posttextentry_PostTextEntry .posttextentry_Controls .posttextentry_PostButton, .BasicUI .oFIS05jaupg- ._7KEBQ6ILfcM- ._4zOfrIgara8- {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: var(--float-fg) !important;
+}
+
+.BasicUI .posttextentry_PostTextEntry .posttextentry_Controls .posttextentry_PostButton.gpfocus, .BasicUI .oFIS05jaupg- ._7KEBQ6ILfcM- ._4zOfrIgara8-.gpfocus,
+.BasicUI .posttextentry_PostTextEntry .posttextentry_Controls .posttextentry_PostButton:focus, .BasicUI .oFIS05jaupg- ._7KEBQ6ILfcM- ._4zOfrIgara8-:focus {
+  background: var(--float-focus) !important;
+  color: var(--float-focus-fg) !important;
+}
+
+/* "Scroll to top" (touch only): a small glass pill above the hint pill instead of a blue tab behind it. */
+.smartscrollcontainer_ScrollToTopButton,
+.appdetails_Container > div[style*="fixed"] > div, .Rt1W3uXgXFk- > div[style*="fixed"] > div {
+  height: auto !important;
+  padding: 0 !important;
+  bottom: 58px;
+  position: relative;
+}
+
+.smartscrollcontainer_ScrollToTopButtonPosition {
+  bottom: 58px !important;
+}
+
+.smartscrollcontainer_ScrollToTopButton div,
+.appdetails_Container > div[style*="fixed"] > div > div, .Rt1W3uXgXFk- > div[style*="fixed"] > div > div {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--float-glass-pill);
+  backdrop-filter: blur(var(--float-blur));
+  box-shadow: inset 0 0 0 1px var(--float-stroke);
+  color: var(--float-fg-soft);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0;
+}

@@ -1,0 +1,11 @@
+/* Float, "Cover size" option: large. A multiplier on each home layout's own cover scale. */
+:root {
+  --float-cover-size: 1.16;
+}
+
+/* On a screen this short (a very high interface scale), large covers would run into the status pill and the hints. */
+@media (max-height: 420px) {
+  :root {
+    --float-cover-size: 1;
+  }
+}
