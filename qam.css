@@ -258,14 +258,17 @@ body,
 /* While a game runs, Quick Access is a full-height window (marked HeaderAndFooterVisible) that carries its own
    copy of the status pill, pinned to the top right in header.css. The card starts below it, as it does outside
    games (the rule above), and is fully opaque unless the "In-game menu opacity" option lowers it: nothing blurs the game behind this window, and over a game, gamescope draws its
-   partly transparent pixels well below their alpha (94% comes out near 80%, with the game showing through). */
-#QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible, #QuickAccess-Menu.h7ZbQBsAv-E- {
+   partly transparent pixels well below their alpha (94% comes out near 80%, with the game showing through).
+   It is also matched as Quick Access holding the pill copy, since its marker class differs between Steam versions. */
+#QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible, #QuickAccess-Menu.h7ZbQBsAv-E-,
+#QuickAccess-Menu:has(#header) {
   margin-top: 48px !important;
   height: calc(100% - 56px) !important;
   background: rgba(20, 20, 24, var(--float-ingame-menu-opacity, 1)) !important;
 }
 
-#QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_HeaderContainer, #QuickAccess-Menu.h7ZbQBsAv-E- .YZfb6ARmfIo- {
+#QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_HeaderContainer, #QuickAccess-Menu.h7ZbQBsAv-E- .YZfb6ARmfIo-,
+#QuickAccess-Menu :has(> #header) {
   height: 0 !important;
 }
 

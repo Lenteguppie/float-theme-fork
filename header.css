@@ -408,8 +408,11 @@
 }
 
 /* The copy inside Quick Access sits in that window's flow. Pin it where the main pill would be: the window's
-   visible part is its leftmost 348px, flush with the screen's right edge. */
-#header.header_Header.header_InQuickAccess, #header.fWRX0yh9hj0-._7b1wTTNhYNc- {
+   visible part is its leftmost 348px, flush with the screen's right edge. The copy is also matched as the header
+   inside the Quick Access window, since its marker class differs between Steam versions; left in the flow, it lands
+   on the panel's title. */
+#header.header_Header.header_InQuickAccess, #header.fWRX0yh9hj0-._7b1wTTNhYNc-,
+#QuickAccess-NA #header {
   position: absolute !important;
   right: calc(100% - 348px + 12px) !important;
   z-index: 10;
@@ -417,11 +420,13 @@
 
 /* Opening chats beside the friends list slides the window left so all of it shows, its right edge at the screen's
    (about 0.5px past it): pin the pill to that edge instead, so it stays put on screen. */
-.QAMFriendExpanded #header.header_Header.header_InQuickAccess, .QAMFriendExpanded #header.fWRX0yh9hj0-._7b1wTTNhYNc- {
+.QAMFriendExpanded #header.header_Header.header_InQuickAccess, .QAMFriendExpanded #header.fWRX0yh9hj0-._7b1wTTNhYNc-,
+#QuickAccess-NA.QAMFriendExpanded #header {
   right: 12px !important;
 }
 
 /* Over a running game nothing blurs what is behind this window, so the pill goes nearly opaque, like the card. */
-#header.header_Header.header_InQuickAccess::before, #header.fWRX0yh9hj0-._7b1wTTNhYNc-::before {
+#header.header_Header.header_InQuickAccess::before, #header.fWRX0yh9hj0-._7b1wTTNhYNc-::before,
+#QuickAccess-NA #header::before {
   background: rgba(20, 20, 24, 0.92) !important;
 }
