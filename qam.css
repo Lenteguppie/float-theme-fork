@@ -6,10 +6,12 @@ body,
   background: transparent;
 }
 
+/* The card starts below the status pill (top right, about 39px tall), so the pill doesn't cover the panel's title:
+   Quick Access's window can start at the top of the screen, where the main window's pill is drawn. */
 #QuickAccess-Menu.quickaccessmenu_QuickAccessMenu, #QuickAccess-Menu.QC-urYkMmYw- {
   width: 336px;
-  margin: 8px 0 8px 2px;
-  height: calc(100% - 16px);
+  margin: 48px 0 8px 2px;
+  height: calc(100% - 56px);
   border-radius: var(--float-radius-card);
   background: rgba(24, 24, 28, var(--float-menu-opacity, 0.95)) !important;
   backdrop-filter: blur(var(--float-blur));
@@ -255,7 +257,7 @@ body,
 
 /* While a game runs, Quick Access is a full-height window (marked HeaderAndFooterVisible) that carries its own
    copy of the status pill, pinned to the top right in header.css. The card starts below it, as it does outside
-   games, and is fully opaque unless the "In-game menu opacity" option lowers it: nothing blurs the game behind this window, and over a game, gamescope draws its
+   games (the rule above), and is fully opaque unless the "In-game menu opacity" option lowers it: nothing blurs the game behind this window, and over a game, gamescope draws its
    partly transparent pixels well below their alpha (94% comes out near 80%, with the game showing through). */
 #QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible, #QuickAccess-Menu.h7ZbQBsAv-E- {
   margin-top: 48px !important;
