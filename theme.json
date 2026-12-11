@@ -145,7 +145,7 @@
     },
     "In-game menu opacity": {
       "type": "slider",
-      "default": "100%",
+      "default": "95%",
       "values": {
         "50%": {
           "ingame-menu-opacity/50.css": [
@@ -177,13 +177,13 @@
             "MainMenu"
           ]
         },
-        "95%": {
-          "ingame-menu-opacity/95.css": [
+        "95%": {},
+        "100%": {
+          "ingame-menu-opacity/100.css": [
             "QuickAccess",
             "MainMenu"
           ]
-        },
-        "100%": {}
+        }
       }
     },
     "Keyboard": {

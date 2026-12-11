@@ -2,7 +2,7 @@
 <!-- Float: a mockup of the theme on a Steam Deck screen, for preview images. Not Steam itself: the layout is drawn by
      hand after Float's CSS, and the colours come from the theme's own tokens (../shared.css) and, in the edition block
      below, the menu values its CSS files set and made-up art for the page behind the menus.
-     Render with ?view=menu or ?view=qam at 1280x800 and a device scale of 1.2 (see render.sh). -->
+     Render with ?view=menu, ?view=qam or ?view=ingame at 1280x800 and a device scale of 1.2 (see render.sh). -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -17,7 +17,8 @@
 
   /* ---------- Edition: what differs between the theme's colour editions ---------- */
   /* Menu backgrounds as mainmenu.css and qam.css set them (at the sliders' defaults), the backdrop behind open menus
-     (sp.css), the hint bar (controls.css), and made-up art for the page behind, so no real game's art is used. */
+     (sp.css), the hint bar (controls.css), the in-game Quick Access card, status pill and hint bar (qam.css, header.css,
+     at the In-game menu opacity default), and made-up art for the page behind, so no real game's art is used. */
   :root {
     --menu-card: rgba(24, 24, 28, 0.95);
     --backdrop: rgba(14, 14, 16, 0.32);
@@ -30,6 +31,9 @@
     --hill-near: #0e0e10;
     --avatar: linear-gradient(135deg, #9ab4e5, #4a5a80);
     --cover-1: linear-gradient(160deg, #f2c46b, #c9772c 60%, #42230f);
+    --ingame-card: rgba(20, 20, 24, 0.95);
+    --ingame-pill: rgba(20, 20, 24, 0.95);
+    --ingame-hint: rgba(30, 30, 36, 0.95);
   }
 
   html, body {
@@ -167,7 +171,27 @@
   .track b { position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--float-focus); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
   .hairline { height: 1px; background: var(--float-hairline); margin: 8px 12px; }
 
+  /* ---------- A made-up game, for Quick Access over a running game ---------- */
+  .game { position: absolute; inset: 0; display: none; overflow: hidden;
+    background: linear-gradient(to bottom, #5fb4e8 0%, #a9dcf5 46%, #f4d9a4 58%, #6aa84f 58.2%, #3f7d32 100%); }
+  .game .sun { position: absolute; left: 640px; top: 90px; width: 90px; height: 90px; border-radius: 50%;
+    background: radial-gradient(circle, #fff6d6 0%, #ffd56b 55%, rgba(255, 213, 107, 0) 72%); }
+  .game svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hud { position: absolute; left: 24px; bottom: 22px; font-weight: 800; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+  .hud .speed { font-size: 44px; letter-spacing: -1px; line-height: 1; }
+  .hud .unit { font-size: 14px; opacity: 0.85; }
+  .hud .lap { position: absolute; left: 0; bottom: 72px; font-size: 15px; white-space: nowrap; }
+  .minimap { position: absolute; left: 24px; top: 20px; width: 96px; height: 96px; border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+  .minimap::after { content: ""; position: absolute; left: 44px; top: 44px; width: 8px; height: 8px; border-radius: 50%; background: #ff453a; }
+
   .view-menu .qam, .view-qam .mainmenu { display: none; }
+  .view-ingame .page, .view-ingame .backdrop, .view-ingame .mainmenu { display: none; }
+  .view-ingame .game { display: block; }
+  /* Over a game nothing blurs what is behind Quick Access's window. */
+  .view-ingame .qam { background: var(--ingame-card); backdrop-filter: none; }
+  .view-ingame .pill { background: var(--ingame-pill); backdrop-filter: none; }
+  .view-ingame .hints { background: var(--ingame-hint); backdrop-filter: none; left: calc(1067px - 348px + 170px); transform: translateX(-50%); }
   .view-menu .hints { right: 24px; }
   .view-qam .hints { left: calc(1067px - 348px + 170px); transform: translateX(-50%); }
 </style>
@@ -190,6 +214,21 @@
     </div>
   </div>
   <div class="backdrop"></div>
+
+  <div class="game">
+    <div class="sun"></div>
+    <svg viewBox="0 0 1067 667" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 330 L120 230 L210 290 L330 180 L450 300 L560 220 L690 310 L800 200 L930 290 L1067 230 L1067 390 L0 390 Z" fill="#7d8fb8" opacity="0.8"/>
+      <path d="M0 380 L150 320 L300 370 L470 310 L640 380 L820 320 L1067 370 L1067 400 L0 400 Z" fill="#4f8a3c"/>
+      <path d="M500 388 L567 388 L900 667 L167 667 Z" fill="#5b5b62"/>
+      <path d="M531 400 L536 400 L545 440 L536 440 Z M527 470 L540 470 L552 540 L533 540 Z M520 590 L545 590 L560 667 L522 667 Z" fill="#f4f4f4"/>
+      <path d="M455 560 Q533 520 611 560 L625 620 Q533 600 441 620 Z" fill="#c0392b"/>
+      <path d="M470 545 Q533 505 596 545 L605 565 Q533 540 461 565 Z" fill="#1d1d22"/>
+      <rect x="452" y="612" width="34" height="14" rx="3" fill="#1d1d22"/><rect x="580" y="612" width="34" height="14" rx="3" fill="#1d1d22"/>
+    </svg>
+    <div class="minimap"></div>
+    <div class="hud"><div class="lap">Lap 2 / 3 · 1:42.6</div><div class="speed">128</div><div class="unit">km/h</div></div>
+  </div>
 
   <div class="pill">
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>

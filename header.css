@@ -425,8 +425,9 @@
   right: 12px !important;
 }
 
-/* Over a running game nothing blurs what is behind this window, so the pill goes nearly opaque, like the card. */
+/* Over a running game nothing blurs what is behind this window, so the pill takes the card's opacity, the
+   "In-game menu opacity" option (95% unless set). */
 #header.header_Header.header_InQuickAccess::before, #header.fWRX0yh9hj0-._7b1wTTNhYNc-::before,
 #QuickAccess-NA #header::before {
-  background: rgba(20, 20, 24, 0.92) !important;
+  background: rgba(20, 20, 24, var(--float-ingame-menu-opacity, 0.95)) !important;
 }

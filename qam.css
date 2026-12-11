@@ -257,14 +257,15 @@ body,
 
 /* While a game runs, Quick Access is a full-height window (marked HeaderAndFooterVisible) that carries its own
    copy of the status pill, pinned to the top right in header.css. The card starts below it, as it does outside
-   games (the rule above), and is fully opaque unless the "In-game menu opacity" option lowers it: nothing blurs the game behind this window, and over a game, gamescope draws its
-   partly transparent pixels well below their alpha (94% comes out near 80%, with the game showing through).
+   games (the rule above), and its opacity is the "In-game menu opacity" option (95% unless set). Nothing blurs the
+   game behind this window, and over a game, gamescope draws partly transparent pixels well below their alpha (94%
+   comes out near 80%, with the game showing through): the option's 100% keeps the card solid.
    It is also matched as Quick Access holding the pill copy, since its marker class differs between Steam versions. */
 #QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible, #QuickAccess-Menu.h7ZbQBsAv-E-,
 #QuickAccess-Menu:has(#header) {
   margin-top: 48px !important;
   height: calc(100% - 56px) !important;
-  background: rgba(20, 20, 24, var(--float-ingame-menu-opacity, 1)) !important;
+  background: rgba(20, 20, 24, var(--float-ingame-menu-opacity, 0.95)) !important;
 }
 
 #QuickAccess-Menu.quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_HeaderContainer, #QuickAccess-Menu.h7ZbQBsAv-E- .YZfb6ARmfIo-,
@@ -273,14 +274,14 @@ body,
 }
 
 /* It also carries its own hint bar, a solid strip across the window's visible part. It's the same pill as the main
-   page's (controls.css), centred on the card and inside its bottom edge, and nearly solid: content scrolls under it. */
+   page's (controls.css), centred on the card and inside its bottom edge, at the card's opacity: content scrolls under it. */
 #Footer.footer_BasicFooter.footer_QuickAccessFooter, #Footer._7byyHZsSfW4-.oLvmrIFWfh8- {
   right: auto;
   left: 170px;
   bottom: 14px;
   margin: 0;
   transform: translateX(-50%);
-  background: rgb(30, 30, 36);
+  background: rgba(30, 30, 36, var(--float-ingame-menu-opacity, 0.95));
   backdrop-filter: none;
 }
 

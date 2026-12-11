@@ -1,4 +1,4 @@
-/* Float, "In-game menu opacity" option: 50%. How solid the menus are over a running game (Steam menu, its game panels, Quick Access). */
+/* Float, "In-game menu opacity" option: 50%. How solid the menus are over a running game (Steam menu, its game panels, Quick Access, its status pill and hint bar). */
 :root {
   --float-ingame-menu-opacity: 0.5;
 }

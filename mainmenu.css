@@ -236,12 +236,12 @@ img._xfZ18oWU_CurrentGameLogo, img._4PE5OS2tbGk- {
   background: var(--float-hairline) !important;
 }
 
-/* Over a running game nothing blurs what is behind these windows, so the cards go solid to stay legible, unless the
-   "In-game menu opacity" option lowers it. */
+/* Over a running game nothing blurs what is behind these windows, so the cards take the "In-game menu opacity"
+   option (95% unless set): raise it if the game shows through too much. */
 .mainmenu_Menu:has(> .mainmenu_RunnningAppSeparator), .cTzdmBsj0u8-:has(> .d0o5myY7dEI-),
 ._xfZ18oWU_NavigationColumn, .RdBSsYl-aoM-,
 ._xfZ18oWU_AppColumn, .phRmOfd9fks- {
-  background: rgba(20, 20, 24, var(--float-ingame-menu-opacity, 1)) !important;
+  background: rgba(20, 20, 24, var(--float-ingame-menu-opacity, 0.95)) !important;
 }
 
 /* Moving into the game panels collapses Steam's menu to its icons: the card narrows to an icon strip with it.
