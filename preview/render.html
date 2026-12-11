@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!-- Float: a mockup of the theme on a Steam Deck screen, for preview images. Not Steam itself: the layout is drawn by
+     hand after Float's CSS, and the colours come from the theme's own tokens (../shared.css) and, in the edition block
+     below, the menu values its CSS files set and made-up art for the page behind the menus.
+     Render with ?view=menu or ?view=qam at 1280x800 and a device scale of 1.2 (see render.sh). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Float preview</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  @font-face {
+    font-family: "Manrope";
+    src: url("../fonts/Manrope.ttf") format("truetype");
+    font-weight: 200 800;
+  }
+
+  /* ---------- Edition: what differs between the theme's colour editions ---------- */
+  /* Menu backgrounds as mainmenu.css and qam.css set them (at the sliders' defaults), the backdrop behind open menus
+     (sp.css), the hint bar (controls.css), and made-up art for the page behind, so no real game's art is used. */
+  :root {
+    --menu-card: rgba(24, 24, 28, 0.95);
+    --backdrop: rgba(14, 14, 16, 0.32);
+    --hint-bg: rgba(16, 16, 20, 0.28);
+    --art-glow: rgba(255, 196, 140, 0.35);
+    --art-top: #2a3550;
+    --art-mid: #4a5a80;
+    --art-bottom: #141824;
+    --hill-far: #1c2236;
+    --hill-near: #0e0e10;
+    --avatar: linear-gradient(135deg, #9ab4e5, #4a5a80);
+    --cover-1: linear-gradient(160deg, #f2c46b, #c9772c 60%, #42230f);
+  }
+
+  html, body {
+    margin: 0;
+    width: 1067px;
+    height: 667px;
+    overflow: hidden;
+    background: var(--float-base);
+    color: var(--float-fg);
+    font-family: var(--float-font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .screen { position: relative; width: 1067px; height: 667px; overflow: hidden; }
+
+  /* ---------- The home page underneath ---------- */
+  .page { position: absolute; inset: 0; }
+
+  /* Made-up hero art: hills against an evening sky, in the edition's colours. */
+  .hero {
+    position: absolute; inset: 0 0 auto 0; height: 430px;
+    background:
+      radial-gradient(ellipse 60% 50% at 72% 30%, var(--art-glow), transparent 70%),
+      linear-gradient(to bottom, var(--art-top) 0%, var(--art-mid) 45%, var(--art-bottom) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 38%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.14) 90%, transparent 100%);
+  }
+  .hero svg { position: absolute; inset: auto 0 0 0; width: 100%; height: 260px; }
+
+  .hero-title {
+    position: absolute; left: 40px; top: 210px;
+    font-size: 32px; font-weight: 800; letter-spacing: -0.5px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+  .hero-sub { position: absolute; left: 40px; top: 252px; font-size: 14px; color: var(--float-fg-soft); }
+
+  .tabs {
+    position: absolute; left: 40px; top: 300px; display: flex; gap: 6px;
+    padding: 4px; border-radius: 999px; background: var(--float-glass-pill);
+    box-shadow: inset 0 0 0 1px var(--float-stroke);
+  }
+  .tabs span { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--float-fg-dim); }
+  .tabs span.on { background: var(--float-active); color: var(--float-fg); }
+
+  .shelf { position: absolute; left: 40px; top: 352px; display: flex; gap: 12px; }
+  .cover {
+    width: 118px; height: 177px; border-radius: var(--float-radius-capsule);
+    box-shadow: var(--float-shadow-lift);
+  }
+  .cover.focus { outline: 3px solid var(--float-focus); outline-offset: 3px; }
+  .c1 { background: var(--cover-1); }
+  .c2 { background: linear-gradient(160deg, #6c7891, #9ab4e5 55%, #e9f0fb); }
+  .c3 { background: linear-gradient(160deg, #7a3b16, #c9772c 60%, #f2c46b); }
+  .c4 { background: linear-gradient(160deg, #123c2a, #2e7d5b 60%, #8fd3a8); }
+  .c5 { background: linear-gradient(160deg, #3b1e4a, #7c4a9e 60%, #d3a6f0); }
+  .c6 { background: linear-gradient(160deg, #0d2a3f, #1f6f9c 60%, #8cd0f2); }
+  .c7 { background: linear-gradient(160deg, #42230f, #8a5a2b 60%, #d9b382); }
+  .c8 { background: linear-gradient(160deg, #2b2b10, #6b6b1f 60%, #c9c96a); }
+
+  /* While a menu is open, Steam blurs and dims the page behind it (sp.css "Backdrop"). */
+  .backdrop { position: absolute; inset: 0; background: var(--backdrop); backdrop-filter: blur(26px) saturate(1.25); }
+
+  /* ---------- Status pill (header.css) ---------- */
+  .pill {
+    position: absolute; right: 12px; top: 9.1667px; height: 30px; z-index: 5;
+    display: flex; align-items: center; gap: 2px; padding: 0 2.5px; border-radius: 999px;
+    background: var(--float-glass-pill); backdrop-filter: blur(var(--float-blur));
+    box-shadow: inset 0 0 0 1px var(--float-stroke);
+  }
+  .pill > div {
+    height: 25px; padding: 1.25px 7px 0; box-sizing: border-box; border-radius: 999px;
+    display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700;
+  }
+  .pill svg { height: 15px; width: 15px; }
+  .avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--avatar); padding: 0 !important; }
+
+  /* ---------- Hint bar (controls.css footer) ---------- */
+  .hints {
+    position: absolute; bottom: 14px; z-index: 5; display: flex; gap: 14px; align-items: center;
+    height: 30px; padding: 0 14px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--float-fg-dim);
+    background: var(--hint-bg); backdrop-filter: blur(var(--float-blur));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+  .hints b {
+    display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85); color: var(--float-base); font-size: 10px; font-weight: 800;
+  }
+
+  /* ---------- Steam main menu (mainmenu.css) ---------- */
+  .mainmenu {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 226px; z-index: 4;
+    padding: 8px; box-sizing: border-box; border-radius: var(--float-radius-card);
+    background: var(--menu-card); backdrop-filter: blur(var(--float-blur));
+    box-shadow: inset 0 0 0 1px var(--float-stroke);
+  }
+  .item {
+    height: 48px; margin: 1px 0; padding: 0 10px 0 14px; border-radius: 12px; box-sizing: border-box;
+    display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 600; color: var(--float-fg-soft);
+  }
+  .item svg { width: 20px; height: 20px; flex: none; }
+  .item.current { background: var(--float-active); color: var(--float-fg); }
+  .item.focus { background: var(--float-focus); color: var(--float-focus-fg); }
+
+  /* ---------- Quick Access (qam.css): a 336px card in the screen's right 348px, below the pill ---------- */
+  .qam {
+    position: absolute; left: calc(1067px - 348px + 2px); top: 48px; width: 336px; height: calc(100% - 56px); z-index: 4;
+    display: flex; border-radius: var(--float-radius-card); overflow: hidden;
+    background: var(--menu-card); backdrop-filter: blur(var(--float-blur));
+    box-shadow: inset 0 0 0 1px var(--float-stroke);
+  }
+  .rail { width: 52px; padding-top: 12px; flex: none; }
+  .tab {
+    width: 38px; height: 38px; margin: 4px 0 4px 9px; border-radius: 12px;
+    display: grid; place-items: center; color: var(--float-fg-dim);
+  }
+  .tab svg { width: 19px; height: 19px; }
+  .tab.on { background: var(--float-active); color: var(--float-fg); }
+  .panel { flex: 1; padding: 14px 16px 0 4px; min-width: 0; }
+  .qtitle { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; padding: 6px 0 14px 12px; }
+  .row {
+    display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 12px;
+    border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--float-fg-soft);
+  }
+  .row.focus { background: var(--float-focus); color: var(--float-focus-fg); }
+  .toggle { width: 38px; height: 22px; border-radius: 999px; background: var(--float-faint); position: relative; }
+  .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--float-fg); }
+  .toggle.on { background: var(--float-focus); }
+  .toggle.on::after { left: 19px; background: var(--float-focus-fg); }
+  .row.focus .toggle.on { background: var(--float-focus-fg); }
+  .row.focus .toggle.on::after { background: var(--float-focus); }
+  .section { font-size: 12px; font-weight: 700; color: var(--float-fg-dim); padding: 16px 12px 6px; }
+  .slider { padding: 4px 12px 10px; }
+  .slider .label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--float-fg-soft); margin-bottom: 10px; }
+  .track { position: relative; height: 6px; border-radius: 999px; background: var(--float-faint); }
+  .track i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--float-focus); }
+  .track b { position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--float-focus); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+  .hairline { height: 1px; background: var(--float-hairline); margin: 8px 12px; }
+
+  .view-menu .qam, .view-qam .mainmenu { display: none; }
+  .view-menu .hints { right: 24px; }
+  .view-qam .hints { left: calc(1067px - 348px + 170px); transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<div class="screen" id="screen">
+  <div class="page">
+    <div class="hero">
+      <svg viewBox="0 0 1067 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 150 L60 90 L95 130 L150 60 L210 140 L260 100 L320 160 L380 80 L440 150 L500 110 L560 170 L620 90 L700 160 L760 70 L830 150 L900 100 L960 160 L1020 90 L1067 130 L1067 260 L0 260 Z" style="fill: var(--hill-far)" opacity="0.9"/>
+        <path style="fill: var(--hill-near)" d="M0 200 L80 140 L130 190 L200 120 L270 200 L340 150 L420 210 L490 140 L560 210 L650 150 L720 220 L800 140 L880 210 L950 160 L1067 200 L1067 260 L0 260 Z"/>
+      </svg>
+    </div>
+    <div class="hero-title">Evening Drive</div>
+    <div class="hero-sub">Played 2 hours ago</div>
+    <div class="tabs"><span class="on">Recent</span><span>What's new</span><span>Friends</span><span>Recommended</span></div>
+    <div class="shelf">
+      <div class="cover c1 focus"></div><div class="cover c2"></div><div class="cover c3"></div><div class="cover c4"></div>
+      <div class="cover c5"></div><div class="cover c6"></div><div class="cover c7"></div><div class="cover c8"></div>
+    </div>
+  </div>
+  <div class="backdrop"></div>
+
+  <div class="pill">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
+    <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 11c2.2 0 4.2.9 5.7 2.3l-1.6 1.6A5.8 5.8 0 0 0 12 13.2a5.8 5.8 0 0 0-4.1 1.7l-1.6-1.6A8 8 0 0 1 12 11zm0-4.5c3.4 0 6.5 1.3 8.8 3.5l-1.6 1.6A10.2 10.2 0 0 0 12 8.7c-2.8 0-5.3 1.1-7.2 2.9L3.2 10A12.4 12.4 0 0 1 12 6.5z"/></svg></div>
+    <div><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4.5" y="9.5" width="11" height="5" rx="1"/><rect x="21" y="10" width="1.8" height="4" rx="0.8"/></svg>87%</div>
+    <div>14:32</div>
+    <div class="avatar"></div>
+  </div>
+
+  <div class="mainmenu">
+    <div class="item current"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4.5v-6h-3v6H6v-9H3z"/></svg>Home</div>
+    <div class="item focus"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><rect x="15" y="5" width="4" height="15" rx="1" transform="rotate(-12 17 12)"/></svg>Library</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h16l-1.5 12.5a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5zM8.5 7a3.5 3.5 0 0 1 7 0h-2a1.5 1.5 0 0 0-3 0z"/></svg>Store</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 16l4-5 3 3.5 2-2.5 3 4z"/></svg>Media</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13z"/><rect x="4" y="18.5" width="16" height="2" rx="1"/></svg>Downloads</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5z"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.8 13.6c2.6.1 4.4 1.7 4.8 4.9h-4.4c-.2-1.9-.9-3.5-2.1-4.6.5-.2 1.1-.3 1.7-.3z"/></svg>Friends &amp; chat</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.3 2.5h3.4l.6 2.8 1.6.9 2.7-.9 1.7 2.9-2.1 1.9v1.8l2.1 1.9-1.7 2.9-2.7-.9-1.6.9-.6 2.8h-3.4l-.6-2.8-1.6-.9-2.7.9-1.7-2.9 2.1-1.9v-1.8L3.7 8.2l1.7-2.9 2.7.9 1.6-.9zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Settings</div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.6 6.8a7.5 7.5 0 1 0 10.8 0"/></svg>Power</div>
+  </div>
+
+  <div class="qam">
+    <div class="rail">
+      <div class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a7 7 0 0 1 7 7v4l2 3H3l2-3v-4a7 7 0 0 1 7-7zm-2.5 15h5a2.5 2.5 0 0 1-5 0z"/></svg></div>
+      <div class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5z"/></svg></div>
+      <div class="tab on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h10v2H4zm12-2h2v6h-2zm2 2h2v2h-2zM4 16h4v2H4zm6-2h2v6h-2zm2 2h8v2h-8z"/></svg></div>
+      <div class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
+      <div class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v2h10V7zm0 4v2h10v-2zm0 4v2h6v-2z"/></svg></div>
+      <div class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.3-9.4C1.4 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.5 4.5 7.1C19.5 16.4 12 21 12 21z"/></svg></div>
+    </div>
+    <div class="panel">
+      <div class="qtitle">Quick settings</div>
+      <div class="row focus">Wi-Fi<span class="toggle on"></span></div>
+      <div class="row">Bluetooth<span class="toggle"></span></div>
+      <div class="row">Airplane mode<span class="toggle"></span></div>
+      <div class="hairline"></div>
+      <div class="section">Display</div>
+      <div class="slider"><div class="label"><span>Brightness</span><span>68%</span></div><div class="track"><i style="width:68%"></i><b style="left:68%"></b></div></div>
+      <div class="row">Night mode<span class="toggle on"></span></div>
+      <div class="section">Audio</div>
+      <div class="slider"><div class="label"><span>Volume</span><span>45%</span></div><div class="track"><i style="width:45%"></i><b style="left:45%"></b></div></div>
+    </div>
+  </div>
+
+  <div class="hints"><span><b>A</b>Select</span><span><b>B</b>Back</span></div>
+</div>
+<script>
+  const view = new URLSearchParams(location.search).get("view") || "menu";
+  document.getElementById("screen").classList.add("view-" + view);
+</script>
+</body>
+</html>
